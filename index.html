@@ -3554,6 +3554,11 @@ applySettings();camLabels();layout();bgApply();devApply();newScramble(false);idl
 <script src="learn.js"></script>
 <script src="shop.js"></script>
 <script src="extras.js"></script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script>/* v2.19: the web app updates itself. The browser asks for a new sw.js on every visit (never from its cache), and when a new version took over the page reloads once, never while a solve or a duel is running. Saved solves live in localStorage and are NOT touched. */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',function(){
+  var had=!!navigator.serviceWorker.controller,pend=false;
+  function go(){if(!pend)return;var c=document.documentElement.classList;if(c.contains('tmrun')||c.contains('duopen')){setTimeout(go,3000);return}location.reload()}
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||pend)return;pend=true;go()});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){var chk=function(){try{r.update()}catch(e){}};chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,1800000)}).catch(function(){})});</script>
 </body>
 </html>
