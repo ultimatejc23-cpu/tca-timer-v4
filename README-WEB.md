@@ -1,6 +1,6 @@
 # TCA TIMER - web build (iPhone, iPad, Mac, Windows, Linux, Chromebook, any browser)
 
-This folder is the same timer as the Android app, running in a browser. No server code of its own. Timer data stays on the device (browser storage). The community (login, leaderboards, challenges, friends) needs internet and the Firebase setup in `README-FIREBASE-v2.14.md`.
+This folder is the same timer as the Android app, running in a browser. No server code of its own. Timer data stays on the device (browser storage). The community (login, leaderboards, challenges, friends) needs internet and the Firebase setup in `README-FIREBASE-v2.19.md`.
 
 ## Open it
 - **On your computer:** run `python3 serve.py`, open http://localhost:8080 .
@@ -18,4 +18,4 @@ This folder is the same timer as the Android app, running in a browser. No serve
 - Background picture: choose a picture from your files or gallery (kept in this browser).
 - Needs the Android app: CAMERA mode with video recording, Stackmat (audio cable) and GAN Bluetooth timers, vibration on iPhone (iOS does not allow it in browsers).
 - Browser data is private to that browser: use SETTINGS > DATA > EXPORT EVERYTHING to move your solves between devices.
-- Updating the web app: raise the `CACHE` name in `sw.js` (now `tca-timer-2.15.0`) so browsers load the new files.
+- Updating the web app: raise the `CACHE` name in `sw.js` (now `tca-timer-2.15.4`) so browsers load the new files.

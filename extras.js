@@ -17,7 +17,7 @@ html.xbgOn #xbg{display:block}\
 html.xbgOn #bg,html.xbgOn #bgimg{display:none!important}\
 html.cam #xbg{display:none!important}\
 #xbg canvas,#xbg video,#xbg .xI{position:absolute;left:0;top:0;width:100%;height:100%;display:none}\
-#xbg.sc canvas{display:block}#xbg.vid video{display:block;object-fit:cover}#xbg.img .xI{display:block;background:center/cover no-repeat}\
+#xbg.xsc canvas{display:block}#xbg.vid video{display:block;object-fit:cover}#xbg.img .xI{display:block;background:center/cover no-repeat}\
 html.xbgOn #shade{background:rgba(3,8,24,var(--xdim,.2))}\
 .xSc{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.4rem 0}\
 .xScC{position:relative;border:1px solid var(--ln,#24407e);border-radius:.7rem;overflow:hidden;background:#050a20;cursor:pointer;padding:0}\
@@ -100,7 +100,7 @@ function zipData(buf,en){
   return new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer().then(function(ab){return new Uint8Array(ab)})}
 
 /* add picked files (also opens zip files and keeps the pictures, videos and music inside) */
-function addFiles(files,want,progress){
+function addFiles(files,want,progress,asAudio){   /* asAudio: v2.18, an MP4 / M4V / WEBM / MOV video is kept as a SONG (its sound plays as music) */
   var list=Array.prototype.slice.call(files||[]),added=[],skipped=0,errs=[];
   function say2(t){if(progress)progress(t)}
   function store(name,type,blob,kind){
@@ -110,7 +110,7 @@ function addFiles(files,want,progress){
     var rec={id:newId(),name:String(name).replace(/^.*[\\/]/,'').slice(0,80),kind:kind,type:type||MIME[extOf(name)]||'',size:blob.size,at:Date.now()+added.length,blob:blob};
     return M.put(rec).then(function(){MEDIA.push(rec);added.push(rec)}).catch(function(e){errs.push(name+': could not save ('+(e&&e.name||'error')+')')})}
   function one(f){
-    var k=kindOf(f.name,f.type);
+    var k=kindOf(f.name,f.type);if(asAudio&&k==='video')k='audio';
     if(k)return store(f.name,f.type,f,k);
     if(extOf(f.name)==='zip'||/zip/.test(f.type||'')){
       if(f.size>MAXFILE){errs.push(f.name+' is too big');return Promise.resolve()}
@@ -118,7 +118,7 @@ function addFiles(files,want,progress){
       return f.arrayBuffer().then(function(ab){var buf=new Uint8Array(ab),ens=zipList(buf).filter(function(e){return kindOf(e.name)});
         if(!ens.length){errs.push(f.name+' has no picture, video or music inside');return}
         var chain=Promise.resolve();
-        ens.forEach(function(en,i){chain=chain.then(function(){say2('Unzipping '+(i+1)+' / '+ens.length+'...');return zipData(buf,en).then(function(d){var kk=kindOf(en.name);return store(en.name,MIME[extOf(en.name)],new Blob([d],{type:MIME[extOf(en.name)]||''}),kk)})})});
+        ens.forEach(function(en,i){chain=chain.then(function(){say2('Unzipping '+(i+1)+' / '+ens.length+'...');return zipData(buf,en).then(function(d){var kk=kindOf(en.name);if(asAudio&&kk==='video')kk='audio';return store(en.name,MIME[extOf(en.name)],new Blob([d],{type:MIME[extOf(en.name)]||''}),kk)})})});
         return chain}).catch(function(e){errs.push(f.name+': '+(e&&e.message||'could not open'))})}
     skipped++;return Promise.resolve()}
   var chain=Promise.resolve();
@@ -343,9 +343,9 @@ var curMedia=null;
 function applyBg(){
   var o=xb(),root=document.documentElement;
   stopScene();try{XV.pause()}catch(e){}
-  XB.classList.remove('sc','vid','img');
+  XB.classList.remove('xsc','vid','img');
   var on=false;
-  if(o.m==='scene'&&sceneBy(o.s)){on=true;XB.classList.add('sc');root.classList.add('xbgOn');if(!document.hidden)startScene(o.s)}
+  if(o.m==='scene'&&sceneBy(o.s)){on=true;XB.classList.add('xsc');root.classList.add('xbgOn');if(!document.hidden)startScene(o.s)}
   else if(o.m==='media'){
     var rec=mediaById(o.id);
     if(!rec&&!mediaLoaded){loadMedia().then(function(){applyBg()});return}
@@ -355,9 +355,11 @@ function applyBg(){
     else{o.m='off';TCA.persist()}}
   root.classList.toggle('xbgOn',on);
   root.style.setProperty('--xdim',String(o.m==='scene'?Math.min(.35,(o.dim==null?.25:o.dim)):(o.dim==null?.25:o.dim)))}
-document.addEventListener('visibilitychange',function(){
-  if(document.hidden){stopScene();try{XV.pause()}catch(e){}}
-  else{var o=xb();if(o.m==='scene')startScene(o.s);else if(o.m==='media'&&XB.classList.contains('vid')){var pr=XV.play();if(pr&&pr.catch)pr.catch(function(){})}}});
+function xbgPause(h){
+  if(h){stopScene();try{XV.pause()}catch(e){}}
+  else{var o=xb();if(o.m==='scene')startScene(o.s);else if(o.m==='media'&&XB.classList.contains('vid')){var pr=XV.play();if(pr&&pr.catch)pr.catch(function(){})}}}
+window.xbgPause=xbgPause;
+document.addEventListener('visibilitychange',function(){xbgPause(document.hidden)});
 function reflow(){if(RUN.on){clearTimeout(RUN.rt);RUN.rt=setTimeout(function(){RUN.w=0;sizeCanvas()},150)}}
 window.addEventListener('resize',reflow);
 try{new ResizeObserver(reflow).observe(XB)}catch(e){}
@@ -534,7 +536,7 @@ function mediaRow(rec,usedBg,usedTrack){
   if(rec.kind==='image')th.style.backgroundImage='url("'+mediaUrl(rec)+'")';
   else if(rec.kind==='video'){var v=document.createElement('video');v.muted=true;v.preload='metadata';v.setAttribute('playsinline','');v.src=mediaUrl(rec)+'#t=0.5';th.appendChild(v)}
   else th.textContent='\uD83C\uDFB5';
-  var tx=el('div','xTx','<b>'+esc(rec.name)+'</b><small>'+rec.kind.toUpperCase()+' \u00B7 '+mb(rec.size)+'</small>');
+  var tx=el('div','xTx','<b>'+esc(rec.name)+'</b><small>'+(rec.kind==='audio'&&/^video\//.test(rec.type||'')?'MP4 SOUND':rec.kind.toUpperCase())+' \u00B7 '+mb(rec.size)+'</small>');
   var row=el('div','xMed'+((usedBg||usedTrack)?' on':''));row.appendChild(th);row.appendChild(tx);
   if(rec.kind==='audio'){
     row.appendChild(h('button',{cls:'chip'+(usedTrack?' on':' fill'),text:usedTrack?'PLAYING':'PLAY',onclick:function(){var o=xm();o.src='user';o.tid=rec.id;MU.idx=Math.max(0,userTracks().indexOf(rec));TCA.persist();o.on=true;musicStopAll();playTrack(rec);miniUpdate();rebuild()}}))}
@@ -593,13 +595,13 @@ function musicSettings(b){
   b.appendChild(swRow('Lower the music while I solve','The music fades down when the timer runs.',function(){return xm().duck!==false},function(v){xm().duck=v;TCA.persist();MU.duck=document.documentElement.classList.contains('tmrun')&&v;applyVol()}));
   b.appendChild(swRow('Shuffle my music','Random order for MY MUSIC.',function(){return !!xm().shuf},function(v){xm().shuf=v;TCA.persist()}));
   b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[
-    h('button',{cls:'chip fill',text:'+ ADD MUSIC (FILES OR ZIP)',onclick:function(){pickFiles('audio/*,.zip,application/zip,.mp3,.m4a,.ogg,.wav,.flac,.aac',true,function(files){
-      say('Adding...');addFiles(files,['audio'],say).then(function(r){
+    h('button',{cls:'chip fill',text:'+ ADD MUSIC (MP3, MP4, FILES OR ZIP)',onclick:function(){pickFiles('audio/*,video/mp4,video/*,.zip,application/zip,.mp3,.m4a,.ogg,.wav,.flac,.aac,.mp4,.m4v,.webm,.mov',true,function(files){
+      say('Adding...');addFiles(files,['audio'],say,true).then(function(r){
         if(r.errs.length)say(r.errs[0]);else say(r.added.length?'Added '+r.added.length+' song'+(r.added.length===1?'':'s'):'No music found in that file');
         if(r.added.length&&!xm().on){xm().src='user';TCA.persist()}rebuild()})})}})]));
   var au=MEDIA.filter(function(r){return r.kind==='audio'});
   au.forEach(function(r){b.appendChild(mediaRow(r,false,xm().src==='user'&&MU.mid===r.id&&MU.playing))});
-  if(!au.length)b.appendChild(note('No songs added yet. Pick songs from your phone or a ZIP of songs.'));
+  if(!au.length)b.appendChild(note('No songs added yet. Pick songs from your phone, MP4 videos (only their sound is played) or a ZIP of songs.'));
   b.appendChild(note('Songs use '+mb(MEDIA.filter(function(r){return r.kind==='audio'}).reduce(function(n,r){return n+r.size},0))+' of your phone storage.'));
   if(au.length)b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip red',text:'DELETE ALL MY SONGS',onclick:function(){TCA.confirmSheet('Delete every song you added?',function(){
     Promise.all(au.map(function(r){return M.del(r.id)})).then(function(){au.forEach(function(r){mediaFree(r.id)});MEDIA=MEDIA.filter(function(r){return r.kind!=='audio'});if(xm().src==='user'){xm().src='lofi';TCA.persist();userStop();if(xm().on)musicOn()}TCA.settings(curTab)})})}})]));
@@ -875,23 +877,58 @@ function applyGift(g){
   else if(g.t==='allach')(TCA.ACH||[]).forEach(function(a){markAch(a[0])});
   else ok=false;
   return ok}
+/* v2.19: the gift arrives as a POP-UP on the screen (your description + the shop item), as soon as the member is online with the app open.
+   It waits while a solve or a duel is running. */
+var GQ=[];
+function gBusy(){try{return document.documentElement.classList.contains('tmrun')||!!(window.TCA_DUEL&&window.TCA_DUEL.busy&&window.TCA_DUEL.busy())}catch(e){return false}}
+function giftCss(){if(document.getElementById('xgCss'))return;var s=document.createElement('style');s.id='xgCss';
+  s.textContent='#xgPop{position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,5,20,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:xgIn .25s ease-out}@keyframes xgIn{from{opacity:0}to{opacity:1}}'
+  +'#xgPop .xgC{width:100%;max-width:24rem;max-height:90%;overflow:auto;text-align:center;border:2px solid #ffc233;border-radius:1.2rem;background:radial-gradient(120% 80% at 50% 0,#1b2f78,#0a1236 70%);color:#eef4ff;padding:1.1rem 1rem;box-shadow:0 0 2rem rgba(255,194,51,.35);font-family:system-ui,Roboto,sans-serif}'
+  +'#xgPop .xgH{font-size:.7rem;letter-spacing:.2em;font-weight:900;color:#ffc233}#xgPop .xgI{margin:.6rem auto;min-height:4rem;display:flex;align-items:center;justify-content:center;font-size:3rem}'
+  +'#xgPop .xgN{font-size:1.15rem;font-weight:900;letter-spacing:.06em;margin:.2rem 0}#xgPop .xgD{margin:.7rem 0 .2rem;padding:.6rem .7rem;border-radius:.8rem;background:rgba(255,255,255,.08);font-size:.88rem;line-height:1.45;white-space:pre-wrap;word-break:break-word;text-align:left}'
+  +'#xgPop .xgF{font-size:.66rem;color:#9db8ff;margin-top:.5rem}#xgPop .xgR{display:flex;gap:.5rem;margin-top:.8rem}#xgPop .xgR button{flex:1;padding:.75rem .4rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#eef4ff;font:inherit;font-weight:900;letter-spacing:.08em;font-size:.8rem}#xgPop .xgR button.go{background:linear-gradient(180deg,#ffd75e,#e6a216);color:#07102a;border-color:transparent}';
+  document.head.appendChild(s)}
+function giftIcon(g){return g.t==='badge'?'\uD83C\uDFC5':g.t==='tier'?'\uD83D\uDC8E':g.t==='ach'||g.t==='allach'?'\uD83C\uDFC6':'\uD83C\uDF81'}
+function giftPump(){
+  if(!GQ.length||document.getElementById('xgPop'))return;
+  if(gBusy()){setTimeout(giftPump,1500);return}
+  var g=GQ.shift(),SH=window.TCA_SHOP,it=null;giftCss();
+  if(g.t==='item'&&SH&&SH.find)it=SH.find(g.v,g.k);
+  var ov=document.createElement('div');ov.id='xgPop';
+  var c=document.createElement('div');c.className='xgC';ov.appendChild(c);
+  var hd=document.createElement('div');hd.className='xgH';hd.textContent='\uD83C\uDF81 A GIFT FOR YOU';c.appendChild(hd);
+  var ic=document.createElement('div');ic.className='xgI';
+  try{if(it&&SH.preview){var pv=SH.preview(it,5.4);try{var a=pv.querySelectorAll('.shAv');for(var i=0;i<a.length;i++)a[i].classList.add('shOn')}catch(e){}ic.appendChild(pv)}else ic.textContent=giftIcon(g)}catch(e){ic.textContent=giftIcon(g)}
+  c.appendChild(ic);
+  var nm=document.createElement('div');nm.className='xgN';nm.textContent=giftLabel(g).toUpperCase();c.appendChild(nm);
+  var d=String(g.d||g.m||'').trim();
+  if(d){var dd=document.createElement('div');dd.className='xgD';dd.textContent=d;c.appendChild(dd)}
+  var fr=document.createElement('div');fr.className='xgF';fr.textContent='From the admin'+(g.by?' ('+String(g.by).slice(0,20)+')':'')+(GQ.length?'  \u00B7  '+GQ.length+' more gift'+(GQ.length>1?'s':'')+' waiting':'');c.appendChild(fr);
+  var r=document.createElement('div');r.className='xgR';
+  function done(){ov.remove();setTimeout(giftPump,300)}
+  if(it&&SH&&SH.equip){var eq=document.createElement('button');eq.textContent='EQUIP NOW';eq.onclick=function(){try{SH.equip(it.id);TCA.persist();TCA.emit('shop')}catch(e){}done()};r.appendChild(eq)}
+  var ok=document.createElement('button');ok.className='go';ok.textContent=GQ.length?'NEXT':'THANK YOU';ok.onclick=done;r.appendChild(ok);c.appendChild(r);
+  document.body.appendChild(ov);
+  try{TCA.beep(784,90);setTimeout(function(){TCA.beep(1175,90)},110);setTimeout(function(){TCA.beep(1568,160)},230);TCA.bgBurst();TCA.buzz(60)}catch(e){}}
 TCA.gifts=function(arr){
+  var ids=[];
   try{
-    if(!Array.isArray(arr)||!arr.length)return;
+    if(!Array.isArray(arr)||!arr.length)return ids;
     var gc=PROF.gc=PROF.gc||[],got=[];
-    arr.forEach(function(g){if(!g||!g.id||gc.indexOf(g.id)>=0)return;if(applyGift(g)){got.push(g)}gc.push(g.id)});
+    arr.forEach(function(g){if(!g||!g.id||gc.indexOf(g.id)>=0)return;applyGift(g);got.push(g);ids.push(g.id);gc.push(g.id)});
     if(PROF.gc.length>300)PROF.gc=PROF.gc.slice(-300);
-    if(!got.length)return;
+    if(!got.length)return ids;
     TCA.persist();
-    setTimeout(function(){say('\uD83C\uDF81 GIFT: you received '+giftLabel(got[0])+(got.length>1?'  +'+(got.length-1)+' more':'')+(got[0].m?' \u2014 "'+String(got[0].m).slice(0,60)+'"':''));try{TCA.beep(784,90);setTimeout(function(){TCA.beep(1175,90)},110);setTimeout(function(){TCA.beep(1568,160)},230);TCA.bgBurst()}catch(e){}},900);
+    got.forEach(function(g){GQ.push(g)});setTimeout(giftPump,700);
     try{TCA.emit('shop')}catch(e){}
-    if(TCA.view&&(TCA.view()==='shop'||TCA.view()==='profile'))TCA.renderSide()}catch(e){}};
+    if(TCA.view&&(TCA.view()==='shop'||TCA.view()==='profile'))TCA.renderSide()}catch(e){}
+  return ids};
 
 /* the GIVE box inside a member's admin card */
 TCA.adGive=function(host,c){
   var SH=window.TCA_SHOP,items=SH?SH.items:[],kinds=[['border','BORDERS'],['effect','NAME EFFECTS'],['banner','BANNERS'],['title','TITLES'],['extra','EXTRAS'],['legend','LEGENDS']];
   host.innerHTML='<h5>\uD83C\uDF81 GIVE A GIFT</h5><select class="adI" id="xgT"><option value="item">ONE SHOP ITEM</option><option value="kind">EVERY ITEM OF A TAB</option><option value="items">THE WHOLE SHOP (everything)</option><option value="badge">A SPECIAL BADGE</option><option value="tier">MEMBERSHIP TIER</option><option value="ach">ONE ACHIEVEMENT</option><option value="allach">ALL ACHIEVEMENTS</option></select>\
-<select class="adI" id="xgK"></select><select class="adI" id="xgV"></select><input class="adI" id="xgM" maxlength="80" placeholder="message for them (optional)"><button class="adB g" id="xgS" style="width:100%">SEND GIFT</button><p>It arrives the next time they open the app online. Gifts from the admin do not add leaderboard points.</p>';
+<select class="adI" id="xgK"></select><select class="adI" id="xgV"></select><textarea class="adI" id="xgM" maxlength="400" rows="4" placeholder="DESCRIPTION: the message they will see in the pop-up (optional, up to 400 letters)"></textarea><button class="adB g" id="xgS" style="width:100%">SEND GIFT</button><p>A pop-up with your description shows on their screen as soon as they are online with the app open (or the next time they open it). Gifts from the admin do not add leaderboard points.</p>';
   var q=function(i){return host.querySelector('#'+i)},T=q('xgT'),K=q('xgK'),V=q('xgV');
   function fill(){
     var t=T.value;K.style.display=(t==='item'||t==='kind')?'':'none';V.style.display=(t==='item'||t==='badge'||t==='tier'||t==='ach')?'':'none';
@@ -906,12 +943,12 @@ TCA.adGive=function(host,c){
   q('xgS').onclick=async function(){
     var t=T.value,g={id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:t,at:Date.now(),by:String(c.by||'admin').slice(0,20)};
     if(t==='item'){g.k=K.value;g.v=V.value}else if(t==='kind')g.k=K.value;else if(t==='badge'||t==='ach')g.v=V.value;else if(t==='tier')g.v=Number(V.value);
-    var m=q('xgM').value.trim();if(m)g.m=m.slice(0,80);
+    var m=q('xgM').value.trim();if(m){g.d=m.slice(0,400);g.m=m.slice(0,80)}
     if((t==='item'&&!g.v)||((t==='badge'||t==='ach')&&!g.v)){c.adSay('Choose what to give',true);return}
     var S=c.F.S;
     if(await c.adRun('Give '+giftLabel(g)+' to '+c.o.username,async function(){await S.updateDoc(S.doc(c.F.db,'profiles',c.id),{gifts:S.arrayUnion(g)});c.o.gifts=(c.o.gifts||[]).concat([g]);await c.adLog(c.F,'GIFT '+giftLabel(g),c.o.username)})){if(c.done)c.done()}};
-  var n=Array.isArray(c.o.gifts)?c.o.gifts.length:0;
-  if(n){var b=document.createElement('button');b.className='adB r';b.style.width='100%';b.style.marginTop='.4rem';b.textContent='CLEAR THE GIFT LIST ('+n+' sent)';
+  var n=Array.isArray(c.o.gifts)?c.o.gifts.length:0,gk=Array.isArray(c.o.gk)?c.o.gk.length:0;
+  if(n){var inf=document.createElement('p');inf.textContent=n+' sent \u00B7 '+gk+' opened by the member (the count needs the v2.19 Firebase rules)';host.appendChild(inf);var b=document.createElement('button');b.className='adB r';b.style.width='100%';b.style.marginTop='.4rem';b.textContent='CLEAR THE GIFT LIST ('+n+' sent)';
     b.onclick=async function(){if(!await c.adAsk('Clear gift list?','Gifts they have not opened the app to receive yet are lost.','CLEAR'))return;var S=c.F.S;if(await c.adRun('Clear gifts',async function(){await S.updateDoc(S.doc(c.F.db,'profiles',c.id),{gifts:S.deleteField()});delete c.o.gifts;await c.adLog(c.F,'CLEAR GIFTS',c.o.username)}))c.done&&c.done()};host.appendChild(b)}};
 
 /* ADMIN > CHEATS (changes THIS phone) */

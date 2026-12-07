@@ -68,6 +68,10 @@ input,textarea{font:inherit;color:var(--tx);-webkit-user-select:text;user-select
 #pad.hold #time{color:var(--red);text-shadow:0 0 .4em rgba(255,59,92,.6)}
 #pad.ready #time{color:var(--grn);text-shadow:0 0 .4em rgba(0,255,102,.7)}
 #pad.run #time{color:#fff;text-shadow:0 0 .4em rgba(61,139,255,.55)}
+#time .hd{display:inline-flex;align-items:center;justify-content:center;gap:.24em;height:1em;vertical-align:middle}
+#time .hd i{display:block;width:.17em;height:.17em;border-radius:50%;background:currentColor;opacity:.35;animation:hdDot 1.3s ease-in-out infinite}
+#time .hd i:nth-child(2){animation-delay:.2s}#time .hd i:nth-child(3){animation-delay:.4s}
+@keyframes hdDot{0%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
 #pad.insp #time{color:var(--amb);text-shadow:0 0 .4em rgba(255,176,32,.55)}
 #pad.warn #time{color:var(--red);text-shadow:0 0 .4em rgba(255,59,92,.7)}
 #sub{font-size:.8rem;color:var(--mu);margin-top:.5rem;min-height:1em;letter-spacing:.08em;text-align:center;padding:0 .5rem}
@@ -153,6 +157,11 @@ input,textarea{font:inherit;color:var(--tx);-webkit-user-select:text;user-select
 #mode button{padding:.42rem .55rem;font-size:.66rem;letter-spacing:.05em;white-space:nowrap}
 #mode button#mAi{color:#ff9db0;border-left:1px solid rgba(var(--br),.45);text-shadow:0 0 .6em rgba(255,77,109,.55)}
 #mode button#mAi:active{background:rgba(255,77,109,.18)}
+#mode button#mSolve{color:#7df0c8;border-left:1px solid rgba(var(--br),.45);text-shadow:0 0 .6em rgba(25,211,162,.55)}
+#mode button#mSolve:active{background:rgba(25,211,162,.18)}
+#mode button#mDuel{color:#ffb35c;border-left:1px solid rgba(var(--br),.45);text-shadow:0 0 .6em rgba(255,150,40,.55)}
+#mode button#mDuel:active{background:rgba(255,150,40,.18)}
+@media (max-width:380px){#brandBox{display:none}#mode button{padding:.42rem .3rem}}
 @media (max-width:400px){#mode button{padding:.42rem .38rem;font-size:.6rem;letter-spacing:.02em}#brandFull{display:none}#brand{font-size:.88rem;letter-spacing:.08em}#top{gap:.35rem}}
 #camCtl{display:none;gap:.3rem;padding:.35rem .55rem 0;align-items:center}
 #camCtl .chip{padding:.32rem .5rem;font-size:.72rem;letter-spacing:0;flex:none;max-width:none;overflow:visible}
@@ -211,6 +220,9 @@ html:not(.cam) .scrB{display:none}
 html:not(.cam) #scrTxt{font-family:system-ui,Roboto,"Segoe UI",sans-serif;font-size:1.32rem;line-height:1.3;font-weight:500;color:#fff;text-shadow:0 0 .35em #000,0 0 .15em #000;word-spacing:.25em}
 html:not(.cam) #scrTxt.long{font-size:1.02rem;line-height:1.28}
 html:not(.cam) #tools{display:flex;order:2;align-items:center;padding:0 .2rem}
+html:not(.cam) #tools{gap:.4rem}
+html:not(.cam) #tools .ib{width:2.7rem;height:2.7rem;border:1px solid rgba(var(--ar),.38);background:rgba(var(--ar),.1);border-radius:.85rem;flex:none}
+html:not(.cam) #tools .ib svg{width:1.45rem;height:1.45rem}
 html:not(.cam) #pad{order:3;background:none!important;border:0;box-shadow:none!important}
 html:not(.cam) #pad::after{display:none}
 html:not(.cam) #time{font-family:system-ui,Roboto,"Segoe UI",sans-serif;font-weight:500;letter-spacing:-.03em;text-shadow:0 0 .3em rgba(0,0,0,.9),0 0 .5em rgba(var(--br),.35)}
@@ -228,6 +240,7 @@ html:not(.cam) #nav button.on{background:none;color:var(--a);text-shadow:0 0 .6e
 #nav svg{width:1.7rem;height:1.7rem}
 html:not(.cam) #nav span{display:none}
 .cam #nav svg{display:none}
+}
 .cam #hdr,.cam #tools,.cam #info{display:none}
 
 /* ---- PROFILE + ACHIEVEMENTS ---- */
@@ -288,7 +301,7 @@ html:not(.cam) #nav span{display:none}
 #sheet textarea{width:100%;padding:.55rem .6rem;background:#0b1830;border:1px solid var(--ln);border-radius:.55rem;font-size:.8rem;outline:none;resize:vertical}
 /* ---- display settings ---- */
 html.hidetm.tmrun #hdr,html.hidetm.tmrun .scr,html.hidetm.tmrun #tools,html.hidetm.tmrun #info,html.hidetm.tmrun #nav,html.hidetm.tmrun #top,html.hidetm.tmrun .mini,html.hidetm.tmrun #last,html.hidetm.tmrun #prevWrap,html.hidetm.tmrun #camCtl{opacity:0;pointer-events:none;transition:opacity .25s}
-html.hidetime.tmrun #time{opacity:0}#time{transition:opacity .15s}
+#time{transition:opacity .15s}
 html.nosd #time .dc{font-size:1em}
 html.noprev #prev2,html.noprev #prevWrap{display:none!important}
 html:not(.cam) #scrTxt{zoom:var(--sfs,1)}
@@ -318,8 +331,21 @@ html #scrTxt{text-align:var(--sal,center)}
 .tile.pb b{color:var(--a)}
 .tile.dnf{border-left-color:var(--red)}
 .tile.dnf b{color:var(--red)}
+.tiles.ao5g{grid-template-columns:repeat(2,1fr)}
+.tile.ao5t{padding:.4rem .55rem .45rem}.tile.ao5t b{font-size:1.25rem}
+.tile .ao5s{display:block;font-style:normal;font-size:.62rem;line-height:1.35;color:var(--mu);margin-top:.2rem;white-space:normal;word-spacing:.1em;font-variant-numeric:tabular-nums}
+.tile.ao5t .bd{position:absolute;top:.3rem;right:.4rem}
 .tile .bd{position:absolute;top:.25rem;right:.4rem;font-size:.58rem;color:var(--amb);font-weight:800}
 .tile:active{transform:scale(.97)}
+.tile.hi{box-shadow:0 0 0 2px #ffd36b,0 0 .9rem rgba(255,211,107,.55)}
+.pill.tap{cursor:pointer}.pill.tap.on{border-color:var(--a);background:rgba(var(--ar),.2)}
+.hiNote{padding:0 .75rem .35rem;font-size:.66rem;color:var(--amb);letter-spacing:.04em}
+.spBox{position:relative;display:flex;justify-content:center;align-items:center;margin:.45rem 0;padding:.6rem .4rem;border-radius:.7rem;background:rgba(3,6,12,.45);border:1px solid var(--ln);min-height:6rem;overflow:hidden}
+.spC{display:block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;max-width:100%}
+.spF{display:none;max-width:100%;height:auto}
+#sheet .spTg{position:absolute;top:.35rem;right:.35rem;min-height:0;padding:.25rem .6rem;font-size:.62rem;letter-spacing:.08em}
+.spAct{display:flex;gap:.4rem;margin:.2rem 0 .3rem}.spAct .chip{flex:1}
+
 .stTabs{display:flex;margin:.3rem .65rem;border:1px solid var(--ln);border-radius:.6rem;overflow:hidden}
 .stTabs button{flex:1;padding:.42rem 0;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--mu)}
 .stTabs button.on{background:rgba(var(--ar),.22);color:var(--a)}
@@ -503,6 +529,20 @@ button,.chip,.stab,.acc,.sw,.opt,.pk{-webkit-tap-highlight-color:transparent;tou
 .bkBox{border:1px solid var(--ln);border-left:4px solid var(--a);border-radius:.6rem;padding:.55rem .7rem;margin:.5rem 0;background:rgba(var(--ar),.07);font-size:.78rem;line-height:1.45}
 .bkBox b{display:block;font-size:.85rem;margin-bottom:.2rem}
 .bkBox.ok{border-left-color:#2fd47a}.bkBox.mid{border-left-color:#ffb020}.bkBox.bad{border-left-color:#ff5c7e;background:rgba(255,92,126,.08)}
+/* short landscape (phone on its side): give the timer the room */
+@media (orientation:landscape) and (max-height:480px){
+html:not(.cam) #hdr{padding:.2rem .5rem;border-radius:.9rem}
+#nTitle{font-size:1.05rem}#nSub{font-size:.7rem}
+html:not(.cam) #scrTxt{font-size:.98rem;line-height:1.25}html:not(.cam) #scrTxt.long{font-size:.86rem}
+html:not(.cam) .scr{padding:.1rem .3rem 0}
+html:not(.cam) #recent{display:none}
+html:not(.cam) #info{font-size:.74rem;padding:0 .3rem .1rem}
+#stL,#stR{line-height:1.25}
+html:not(.cam) #nav{padding:.2rem .6rem calc(.25rem + env(safe-area-inset-bottom,0px))}
+#nav svg{width:1.35rem;height:1.35rem}
+#top{padding:.2rem .5rem .15rem}
+html:not(.cam) #pad{min-height:5.5rem;flex:1 1 auto}
+}
 </style>
 </head>
 <body>
@@ -510,14 +550,14 @@ button,.chip,.stab,.acc,.sw,.opt,.pk{-webkit-tap-highlight-color:transparent;tou
 <div id="splash"><img src="logo.png" alt="TCA"><b>THE CUBERS ACADEMY TIMER</b><div class="ldBar"><i></i></div><small id="ldTxt">LOADING…</small></div>
 <div id="app" data-view="timer">
   <div id="top"><img id="logo" src="logo.png" alt="TCA"><span id="brandBox"><span id="brand">TCA TIMER</span><span id="brandFull">THE CUBERS ACADEMY TIMER</span></span><span class="sp"></span>
-    <div id="mode"><button id="mNorm" class="on">TIMER</button><button id="mCam">CAMERA</button><button id="mAi">AI BATTLE</button></div></div>
+    <div id="mode"><button id="mNorm" class="on">TIMER</button><button id="mCam">CAMERA</button><button id="mAi">AI BATTLE</button><button id="mDuel">1V1 DUEL</button><button id="mSolve">SOLVER</button></div></div>
   <div id="camCtl"><button class="chip" id="cFlip">&#8644; FRONT</button><button class="chip" id="cMic">&#127908; ON</button><button class="chip" id="cBurn">VIDEO TIMER ON</button><span class="sp"></span><button class="chip" id="cRec">&#9679; REC</button></div>
   <div class="main">
     <div class="pane" id="paneTimer">
       <div id="hdr"><button class="ib" id="nSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button><button class="ttl" id="nSes"><span id="nTitle">3x3</span><small id="nSub"></small></button><button class="ib" id="nPuz" aria-label="Puzzle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l4.5 7.5h-9z"/><rect x="3" y="13.5" width="8" height="8" rx="1"/><circle cx="17" cy="17.5" r="4"/></svg></button></div>
       <div class="bar"><button class="chip" id="bPuz">3x3</button><button class="chip" id="bSes">Session 1</button><span class="sp"></span><button class="chip" id="bInsp">INSP</button><button class="chip" id="bSet" aria-label="Settings">&#9881;</button></div>
       <div class="scr" id="scr"><div id="scrTxt"></div><div class="scrB"><button id="scNew" aria-label="New scramble">&#8635;</button><button id="scPrev" aria-label="Previous scramble">&#9664;</button></div></div>
-      <div id="tools"><button class="ib" id="nIns" aria-label="Inspection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5h6M10 21h4"/><path d="M12 3.5a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.8V17h5v-.8c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.5z"/><path d="M12 .8v1M3.2 4.4l.8.8M20.8 4.4l-.8.8M1.3 11h1M21.7 11h1"/></svg></button><span class="sp"></span><button class="ib" id="nOwn" aria-label="Type your own scramble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h9M4 18h6M17 14v6M14 17h6"/></svg></button><button class="ib" id="nPrev" aria-label="Previous scramble"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5v14l-9-7z"/></svg></button><button class="ib" id="nAdd" aria-label="Add a time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg></button><button class="ib" id="nNew" aria-label="New scramble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.5M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.5M20 20v-4.5h-4.5"/></svg></button></div>
+      <div id="tools"><button class="ib" id="nIns" aria-label="Inspection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5h6M10 21h4"/><path d="M12 3.5a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.8V17h5v-.8c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3.5z"/><path d="M12 .8v1M3.2 4.4l.8.8M20.8 4.4l-.8.8M1.3 11h1M21.7 11h1"/></svg></button><span class="sp"></span><button class="ib" id="nOwn" aria-label="Type your own scramble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h9M4 18h6M17 14v6M14 17h6"/></svg></button><button class="ib" id="nPrev" aria-label="Previous scramble"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button><button class="ib" id="nAdd" aria-label="Add a time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg></button><button class="ib" id="nNew" aria-label="New scramble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.5M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.5M20 20v-4.5h-4.5"/></svg></button></div>
       <div id="prevWrap"><canvas id="prev" width="10" height="10"></canvas><canvas id="prev3" class="c3d" width="10" height="10" aria-label="3D scramble cube, drag to turn"></canvas><button class="pvTog" aria-label="Switch scramble picture between 3D cube and normal"><span>3D</span><span>NORMAL</span></button></div>
       <div id="pad"><div id="flash"></div><div id="time">0.00</div><div id="sub"></div></div>
       <div class="lastbar" id="last"></div>
@@ -543,7 +583,11 @@ var AR=[parseInt(ACC.substr(1,2),16),parseInt(ACC.substr(3,2),16),parseInt(ACC.s
 document.documentElement.style.setProperty('--a',ACC);document.documentElement.style.setProperty('--ar',AR.join(','));
 function $(id){return document.getElementById(id)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var RNG=Math.random,DUELFORCE=false;
+function pick(a){return a[Math.floor(RNG()*a.length)]}
+/* v2.19 1V1 DUEL: a seeded random generator so two phones make the SAME scramble from one shared seed */
+function xmur3(s){var h=1779033703^s.length,i;for(i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^h>>>16)>>>0}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function h(tag,attrs,kids){var e=document.createElement(tag);attrs=attrs||{};for(var k in attrs){if(k==='text')e.textContent=attrs[k];else if(k==='cls')e.className=attrs[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
 function xs(s){return esc(s==null?'':s)}
@@ -561,9 +605,9 @@ function copy(txt){var ok=false;try{var ta=h('textarea',{style:'position:fixed;l
 var TCA=window.TCA={views:{},hooks:{solve:[]},on:function(ev,fn){(TCA.hooks[ev]=TCA.hooks[ev]||[]).push(fn)},emit:function(ev,a){(TCA.hooks[ev]||[]).forEach(function(f){try{f(a)}catch(e){}})}};
 /* ====================================================================== storage */
 var KEY='tca_timer_v1';
-var PUZ=[['222','2x2'],['333','3x3'],['444','4x4'],['555','5x5'],['666','6x6'],['777','7x7'],['pyra','Pyraminx'],['mega','Megaminx'],['skewb','Skewb']];
+var PUZ=[['222','2x2'],['333','3x3'],['444','4x4'],['555','5x5'],['666','6x6'],['777','7x7'],['pyra','Pyraminx'],['mega','Megaminx'],['skewb','Skewb'],['mirror','Mirror Cube']];
 function puzName(k){for(var i=0;i<PUZ.length;i++)if(PUZ[i][0]===k)return PUZ[i][1];return k}
-var DEF={insp:false,hold:300,sound:true,vib:true,show:'live',dec:2,bg:'cubes',bgv2:1,hide:true,hv6:1,hideTm:false,pyraTips:true,tsize:100,smallDec:true,sfs:1,salign:'center',prevOn:true,input:'timer',accent:'gold',scheme:'classic',trim:5,cpScr:true,vol:12,motion:'full',cfront:true,cmic:true,cburn:true,bgimg:false,bgv:0,dim:0.3,dev:'screen',keys:[],prevMode:'3d',autorot:false,arv2:1,lbShow:true};
+var DEF={insp:false,hold:300,sound:true,vib:true,show:'live',dec:2,bg:'cubes',bgv2:1,hide:true,hv6:1,hideTm:false,pyraTips:true,mirGold:false,tsize:100,smallDec:true,sfs:1,salign:'center',prevOn:true,input:'timer',accent:'gold',scheme:'classic',trim:5,cpScr:true,vol:12,motion:'full',cfront:true,cmic:true,cburn:true,bgimg:false,bgv:0,dim:0.3,dev:'screen',keys:[],prevMode:'3d',autorot:false,arv2:1,lbShow:true,cinsp:false};
 function mkSession(name,puz){return{id:uid(),name:name,puzzle:puz||'333',solves:[]}}
 var DB=(function(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.sessions&&d.sessions.length){var raw=d.set||{};d.set=Object.assign({},DEF,raw);if(!raw.bgv2){d.set.bg='cubes';d.set.bgv2=1}if(!raw.hv6){d.set.hide=true;d.set.hv6=1}if(!raw.arv2){d.set.autorot=false;d.set.arv2=1}d.prof=Object.assign({name:'',club:'',logo:'',since:Date.now(),ach:{},init:true,v:0,base:Date.now(),ev:{}},d.prof||{});if(d.prof.v!==2){d.prof.v=2;d.prof.ach={};d.prof.ev={};d.prof.base=Date.now();d.prof.init=true}if(!d.sessions.some(function(s){return s.id===d.cur}))d.cur=d.sessions[0].id;return d}}catch(e){}
   var s=mkSession('Session 1','333');return{cur:s.id,set:Object.assign({},DEF),sessions:[s],prof:{name:'',club:'',logo:'',since:Date.now(),ach:{},init:true,v:2,base:Date.now(),ev:{}}}})();
@@ -571,8 +615,11 @@ var persistWarned=0,perT=0,perDirty=0,DBV=0;
 function persistNow(){clearTimeout(perT);perT=0;if(!perDirty)return;perDirty=0;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){if(!persistWarned){persistWarned=1;try{toast('Storage is full or blocked. Export a backup in SETTINGS > DATA')}catch(x){}}}try{if(TCA.lbWatch)TCA.lbWatch()}catch(x){}}
 function persist(){DBV++;perDirty=1;if(!perT)perT=setTimeout(persistNow,250)}   /* v2.14: saves once, about 0.25 s later, and always when the app is hidden or closed */
 window.tcaFlush=persistNow;window.addEventListener('pagehide',persistNow);window.addEventListener('beforeunload',persistNow);document.addEventListener('visibilitychange',function(){if(document.hidden)persistNow()});
-function S(){for(var i=0;i<DB.sessions.length;i++)if(DB.sessions[i].id===DB.cur)return DB.sessions[i];return DB.sessions[0]}
+function S(){if(isCam()&&DB.cam)return DB.cam;for(var i=0;i<DB.sessions.length;i++)if(DB.sessions[i].id===DB.cur)return DB.sessions[i];return DB.sessions[0]}
+/* v2.16: CAMERA has its OWN solves (DB.cam): they never touch the normal sessions, the leaderboard, quests or achievements */
+if(!DB.cam||!DB.cam.solves){var _cs=DB.sessions[0],_ci;for(_ci=0;_ci<DB.sessions.length;_ci++)if(DB.sessions[_ci].id===DB.cur)_cs=DB.sessions[_ci];DB.cam={id:'camses',name:'CAMERA',puzzle:_cs.puzzle||'333',solves:[]}}
 var ST=DB.set;var PROF=DB.prof;
+function INSP(){return isCam()?!!ST.cinsp:!!ST.insp}   /* inspection: the camera has its own switch */
 TCA.h=h;TCA.$=$;TCA.toast=toast;TCA.DB=DB;TCA.ST=ST;TCA.PROF=PROF;TCA.persist=persist;TCA.esc=esc;TCA.uid=uid;
 
 /* ====================================================================== time + statistics (WCA rules) */
@@ -625,6 +672,7 @@ function stats(list){
   if(SCM)SCM.set(list,{e:e,n:n,tr:TRIM,o:o});return Object.assign({},o)}
 
 /* ====================================================================== scrambles */
+var PO=null;function CPZ(){return PO||S().puzzle}
 var FACES=['U','D','L','R','F','B'],AXIS={U:0,D:0,L:1,R:1,F:2,B:2};
 function nxnScramble(n){
   var len={2:9,3:20,4:45,5:60,6:80,7:100}[n],out=[],last=-1,prev=-1,lastF='';
@@ -641,12 +689,13 @@ function nxnScramble(n){
 function pyraScramble(){
   var out=[],lastF='',i,f;
   while(out.length<11){f=pick(['U','L','R','B']);if(f===lastF)continue;lastF=f;out.push(f+pick(['',"'"]))}
-  if(ST.pyraTips!==false)['u','l','r','b'].forEach(function(t){var r=Math.floor(Math.random()*3);if(r)out.push(t+(r===2?"'":''))});   /* WCA: small u l r b = tip turns */
+  if(DUELFORCE||ST.pyraTips!==false)['u','l','r','b'].forEach(function(t){var r=Math.floor(RNG()*3);if(r)out.push(t+(r===2?"'":''))});   /* WCA: small u l r b = tip turns */
   return out.join(' ')}
 function skewbScramble(){var out=[],lastF='',f;while(out.length<11){f=pick(['U','L','R','B']);if(f===lastF)continue;lastF=f;out.push(f+pick(['',"'"]))}return out.join(' ')}
-function megaScramble(){var lines=[];for(var l=0;l<7;l++){var s=[];for(var i=0;i<10;i++)s.push((i%2?'D':'R')+(Math.random()<.5?'++':'--'));s.push(Math.random()<.5?'U':"U'");lines.push(s.join(' '))}return lines.join('\n')}
+function mirrorScramble(){var out=[],last=-1,prev=-1,lastF='',f,ax;while(out.length<25){f=pick(FACES);ax=AXIS[f];if(f===lastF)continue;if(ax===last&&ax===prev)continue;out.push(f+pick(['',"'",'2']));prev=last;last=ax;lastF=f}return out.join(' ')}
+function megaScramble(){var lines=[];for(var l=0;l<7;l++){var s=[];for(var i=0;i<10;i++)s.push((i%2?'D':'R')+(RNG()<.5?'++':'--'));s.push(RNG()<.5?'U':"U'");lines.push(s.join(' '))}return lines.join('\n')}
 function makeScramble(p){switch(p){case'222':return nxnScramble(2);case'333':return nxnScramble(3);case'444':return nxnScramble(4);case'555':return nxnScramble(5);
-  case'666':return nxnScramble(6);case'777':return nxnScramble(7);case'pyra':return pyraScramble();case'mega':return megaScramble();default:return skewbScramble()}}
+  case'666':return nxnScramble(6);case'777':return nxnScramble(7);case'pyra':return pyraScramble();case'mega':return megaScramble();case'mirror':return mirrorScramble();default:return skewbScramble()}}
 
 /* sticker model of an NxN cube, used for the scramble preview (and tested: R U R' U' x6 is identity) */
 var FD={U:{n:[0,1,0],r:[1,0,0],d:[0,0,1]},R:{n:[1,0,0],r:[0,0,-1],d:[0,-1,0]},F:{n:[0,0,1],r:[1,0,0],d:[0,-1,0]},
@@ -674,17 +723,18 @@ function cubeFaces(n,scr){
     var key=[F.n[0]*n+F.r[0]*a+F.d[0]*b,F.n[1]*n+F.r[1]*a+F.d[1]*b,F.n[2]*n+F.r[2]*a+F.d[2]*b].join(',');g[r].push(map[key])}}res[FORDER[fi]]=g}
   return res}
 var CCOL=['#f4f4f4','#e8283a','#1ed760','#ffd500','#ff7a1a','#1f6fff'];   /* U R F D L B */
-function drawPreview(){var n=nOf(),py=isPyra(),sk=isSkewb(),mg=isMega(),R=document.documentElement;R.classList.toggle('p3d',(ST.prevMode!=='flat'&&(n>0||py))||sk||mg);R.classList.toggle('nonxn',n===0&&!py&&!sk&&!mg);R.classList.toggle('skwb',sk||mg);drawNet($('prev'),11);drawNet($('prev2'),6);pv3Size()}
+function drawPreview(){var n=nOf(),py=isPyra(),sk=isSkewb(),mg=isMega(),R=document.documentElement;R.classList.toggle('p3d',(ST.prevMode!=='flat'&&(n>0||py))||sk||mg);R.classList.toggle('nonxn',n===0&&!py&&!sk&&!mg);R.classList.toggle('skwb',sk||mg);drawNet($('prev'),11);drawNet($('prev2'),9);pv3Size()}
 function drawNet(cv,cap){
-  var p=S().puzzle,n={'222':2,'333':3,'444':4,'555':5,'666':6,'777':7}[p];
+  var p=CPZ(),n={'222':2,'333':3,'444':4,'555':5,'666':6,'777':7,'mirror':3}[p];
   if(isPyra()){pyraNet(cv,cap);return}
   if(!n){cv.width=cv.height=1;cv.style.display='none';return}cv.style.display='block';
   var cell=Math.max(3,Math.floor(Math.min(cap,96/n/1.0)));if(n>=5)cell=Math.max(3,Math.floor(Math.min(cap,72/n)));
+  if(cv.id==='prev2'){var tw=Math.max(90,Math.min(150,window.innerWidth-195));cell=Math.max(3,Math.min(16,Math.floor((tw-5)/(4*n))))}   /* v2.15.7 bigger scramble picture under the timer */
   var W=n*4*cell+5,H=n*3*cell+4,dpr=2;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=(W+10)+'px';cv.style.height=(H+10)+'px';cv.style.boxSizing='border-box';
   var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-  var fc=cubeFaces(n,cur.scr),pos={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};
+  var mir=p==='mirror',pcs=mir?mirrorPieces(cur.scr):null,fc=cubeFaces(n,cur.scr),pos={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};
   Object.keys(pos).forEach(function(f){var ox=pos[f][0]*n*cell+pos[f][0]+1,oy=pos[f][1]*n*cell+pos[f][1]+1;
-    for(var r=0;r<n;r++)for(var c=0;c<n;c++){x.fillStyle=CCOL[fc[f][r][c]];x.fillRect(ox+c*cell,oy+r*cell,cell-1,cell-1)}})}
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++){if(mir){x.fillStyle='rgba(120,130,150,.18)';x.fillRect(ox+c*cell,oy+r*cell,cell-1,cell-1);mirrorTile(x,pcs,f,r,c,ox+c*cell,oy+r*cell,cell);continue}x.fillStyle=CCOL[fc[f][r][c]];x.fillRect(ox+c*cell,oy+r*cell,cell-1,cell-1)}})}
 
 
 /* ====================================================================== PYRAMINX scramble picture (flat net + 3D). Exact sticker model: tetrahedron, vertices U L R B,
@@ -736,7 +786,7 @@ var PYN=(function(){
   P[0]={1:L,2:R,3:refl(U,L,R)};                         /* bottom face (opposite U): attached on edge L-R */
   return P})();
 function pyraNet(cv,cap){
-  var sc=cap>8?54:34,pad=3,minx=9,maxx=-9,miny=9,maxy=-9,f,m;
+  var sc=cap>10?54:cap>8?44:34,pad=3,minx=9,maxx=-9,miny=9,maxy=-9,f,m;
   for(f=0;f<4;f++)for(m in PYN[f]){var p=PYN[f][m];minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1])}
   var W=Math.ceil((maxx-minx)*sc+pad*2),H=Math.ceil((maxy-miny)*sc+pad*2),dpr=2;
   cv.style.display='block';cv.width=W*dpr;cv.height=H*dpr;cv.style.width=(W+10)+'px';cv.style.height=(H+10)+'px';cv.style.boxSizing='border-box';
@@ -770,7 +820,7 @@ function pyraDraw3D(cv,rx,ry){
     x.beginPath();x.moveTo(p.o[0][0],p.o[0][1]);x.lineTo(p.o[1][0],p.o[1][1]);x.lineTo(p.o[2][0],p.o[2][1]);x.closePath();x.fillStyle=CBODY;x.fill();
     x.beginPath();x.moveTo(p.i[0][0],p.i[0][1]);x.lineTo(p.i[1][0],p.i[1][1]);x.lineTo(p.i[2][0],p.i[2][1]);x.closePath();
     var g=hexRgb(p.c);x.fillStyle='rgb('+Math.round(g[0]*p.l)+','+Math.round(g[1]*p.l)+','+Math.round(g[2]*p.l)+')';x.fill()})}
-function isPyra(){return S().puzzle==='pyra'}
+function isPyra(){return CPZ()==='pyra'}
 
 /* ====================================================================== SKEWB scramble picture (3D only, drag to turn).
    Cube model, half-size 1. 30 stickers: per face one diamond centre + four corner triangles. A turn (U R L B = the four turning corners,
@@ -816,13 +866,13 @@ function skewbDraw3D(cv,rx,ry){
     x.beginPath();p.o.forEach(function(q,j){j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.fillStyle=CBODY;x.fill();
     x.beginPath();p.i.forEach(function(q,j){j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();
     var g=CRGB[p.c],l=p.l;x.fillStyle='rgb('+Math.round(g[0]*l)+','+Math.round(g[1]*l)+','+Math.round(g[2]*l)+')';x.fill()})}
-function isSkewb(){return S().puzzle==='skewb'}
-function isMega(){return S().puzzle==='mega'}
+function isSkewb(){return CPZ()==='skewb'}
+function isMega(){return CPZ()==='mega'}
 
 
 /* ====================================================================== 3D SCRAMBLE CUBE: drag to turn, double-tap resets */
 var V3={rx:0.5,ry:-0.6,vx:0,vy:0,drag:false,raf:0,tap:0},fcC={k:'',v:null};
-function nOf(){return{'222':2,'333':3,'444':4,'555':5,'666':6,'777':7}[S().puzzle]||0}
+function nOf(){return{'222':2,'333':3,'444':4,'555':5,'666':6,'777':7,'mirror':3}[CPZ()]||0}
 function faces3(n){var k=n+'|'+cur.scr;if(fcC.k!==k){fcC.k=k;fcC.v=cubeFaces(n,cur.scr)}return fcC.v}
 function draw3D(cv,fc,n,rx,ry,rgb,body){
   var sz=cv._sz||100,dpr=2,x=cv.getContext('2d');
@@ -908,16 +958,74 @@ function megaDraw3D(cv,rx,ry){
     x.beginPath();p.o.forEach(function(q,j){j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.fillStyle=CBODY;x.fill();
     x.beginPath();p.i.forEach(function(q,j){j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();
     var g=MGRGB[p.c],l=p.l;x.fillStyle='rgb('+Math.round(g[0]*l)+','+Math.round(g[1]*l)+','+Math.round(g[2]*l)+')';x.fill()})}
+
+/* ====================================================================== MIRROR CUBE (GAN Mirror): a 3x3 whose pieces have different sizes.
+   Every layer has its own thickness (small, middle, big on each axis). Solved = a perfect cube; scrambled = bumpy block.
+   The scramble is a normal 3x3 move scramble, the picture is built from a real piece model: each of the 26 pieces keeps its size and turns with the moves. */
+var MIRW=[2,3,4];
+function isMirror(){return CPZ()==='mirror'}
+function mirrorPieces(scr){
+  var P=[],x,y,z;
+  for(x=-1;x<=1;x++)for(y=-1;y<=1;y++)for(z=-1;z<=1;z++){if(!x&&!y&&!z)continue;P.push({h:[x,y,z],p:[x,y,z],ax:[[1,0,0],[0,1,0],[0,0,1]]})}
+  String(scr).trim().split(/\s+/).forEach(function(t){
+    var m=/^(\d?)([UDLRFB])(w?)(['2]?)$/.exec(t);if(!m)return;
+    var k=FD[m[2]].n,wide=!!(m[3]||m[1]),dir=m[4]==="'"?1:-1,times=m[4]==='2'?2:1;
+    for(var q=0;q<times;q++)P.forEach(function(s){
+      var d=dot(s.p,k);
+      if(d===1||(wide&&d===0)){s.p=rot90(s.p,k,dir);s.ax=s.ax.map(function(v){return rot90(v,k,dir)})}})});
+  return P}
+/* thickness of a piece along a world axis a (0 x, 1 y, 2 z) */
+function mirT(pc,a){var t=0,j;for(j=0;j<3;j++)t+=Math.abs(pc.ax[j][a])*MIRW[pc.h[j]+1];return t}
+/* the piece's box along one axis: the inner side sits on the layer boundary, the outer side is as far out as the piece is thick */
+function mirSpan(s,t){var b=MIRW[1]/2,c0=(MIRW[2]-MIRW[0])/2,lo,hi;if(s===0){lo=-t/2;hi=t/2}else if(s>0){lo=b;hi=b+t}else{lo=-b-t;hi=-b}return[lo-c0,hi-c0]}
+var mirC={k:'',v:null};
+function mirrorModel(){if(mirC.k!==cur.scr){mirC.k=cur.scr;mirC.v=mirrorPieces(cur.scr)}return mirC.v}
+function mirCol(){return ST.mirGold?[238,188,66]:[205,211,222]}
+function mirrorDraw3D(cv,rx,ry,scr){
+  var sz=cv._sz||100,dpr=2,x=cv.getContext('2d');
+  if(cv.width!==sz*dpr){cv.width=cv.height=sz*dpr;cv.style.width=cv.style.height=sz+'px'}
+  x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,sz,sz);
+  var pcs=scr!==undefined?mirrorPieces(scr):mirrorModel(),cr=Math.cos(rx),sr=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry),Dc=46,sc=sz/15.5,cx=sz/2,polys=[],base=mirCol();
+  function R(v){return rotA(rotA(v,1,cy,sy),0,cr,sr)}
+  function pt(w){var q=Dc/(Dc-w[2]);return[cx+w[0]*sc*q,cx-w[1]*sc*q]}
+  pcs.forEach(function(pc){
+    var sp=[mirSpan(pc.p[0],mirT(pc,0)),mirSpan(pc.p[1],mirT(pc,1)),mirSpan(pc.p[2],mirT(pc,2))];
+    [0,1,2].forEach(function(a){[-1,1].forEach(function(sg){
+      var n=[0,0,0];n[a]=sg;
+      var u=(a+1)%3,v=(a+2)%3,pos=sg>0?sp[a][1]:sp[a][0],q=[];
+      [[0,0],[1,0],[1,1],[0,1]].forEach(function(c){var w=[0,0,0];w[a]=pos;w[u]=sp[u][c[0]];w[v]=sp[v][c[1]];q.push(R(w))});
+      var cw=[(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2,(q[0][2]+q[2][2])/2],Nw=R(n);
+      if(Nw[0]*(-cw[0])+Nw[1]*(-cw[1])+Nw[2]*(Dc-cw[2])<=0)return;
+      polys.push({z:cw[2],o:q.map(pt),l:lightF(Nw),out:pc.p[a]===sg})})})});
+  polys.sort(function(p,q){return p.z-q.z});
+  polys.forEach(function(p){
+    var o=p.o,l=p.l,k=p.out?1:0.62,r=base[0]*l*k,g=base[1]*l*k,b=base[2]*l*k;
+    x.beginPath();x.moveTo(o[0][0],o[0][1]);for(var j=1;j<4;j++)x.lineTo(o[j][0],o[j][1]);x.closePath();
+    var gr=x.createLinearGradient(o[0][0],o[0][1],o[2][0],o[2][1]);
+    gr.addColorStop(0,'rgb('+Math.min(255,Math.round(r*1.18))+','+Math.min(255,Math.round(g*1.18))+','+Math.min(255,Math.round(b*1.18))+')');
+    gr.addColorStop(0.5,'rgb('+Math.round(r*0.86)+','+Math.round(g*0.86)+','+Math.round(b*0.86)+')');
+    gr.addColorStop(1,'rgb('+Math.min(255,Math.round(r*1.08))+','+Math.min(255,Math.round(g*1.08))+','+Math.min(255,Math.round(b*1.08))+')');
+    x.fillStyle=gr;x.fill();x.lineWidth=0.9;x.strokeStyle='rgba(8,12,26,.75)';x.stroke()})}
+/* flat picture: one tile per sticker, the tile size shows the real size of the piece (wide / narrow / tall / short), brighter = piece stands out more */
+function mirrorTile(x,pcs,f,r,c,ox,oy,cell){
+  var F=FD[f],a=c-1,b=r-1,p=[F.n[0]+F.r[0]*a+F.d[0]*b,F.n[1]+F.r[1]*a+F.d[1]*b,F.n[2]+F.r[2]*a+F.d[2]*b],pc=null,i;
+  for(i=0;i<pcs.length;i++)if(pcs[i].p[0]===p[0]&&pcs[i].p[1]===p[1]&&pcs[i].p[2]===p[2]){pc=pcs[i];break}
+  if(!pc)return;
+  function axOf(v){return v[0]?0:v[1]?1:2}
+  var tn=mirT(pc,axOf(F.n)),tw=mirT(pc,axOf(F.r)),th=mirT(pc,axOf(F.d)),k=(cell-1)/4,w=tw*k,hh=th*k,base=mirCol(),lv=0.6+0.4*((tn-2)/2);
+  x.fillStyle='rgb('+Math.round(base[0]*lv)+','+Math.round(base[1]*lv)+','+Math.round(base[2]*lv)+')';
+  x.fillRect(ox+(cell-1-w)/2,oy+(cell-1-hh)/2,w,hh)}
 function draw3All(){
   if(isMega()){['prev3','prev3b'].forEach(function(id){var cv=$(id);if(cv)megaDraw3D(cv,V3.rx,V3.ry)});return}
   if(isSkewb()){['prev3','prev3b'].forEach(function(id){var cv=$(id);if(cv)skewbDraw3D(cv,V3.rx,V3.ry)});return}
   if(ST.prevMode==='flat')return;
   if(isPyra()){['prev3','prev3b'].forEach(function(id){var cv=$(id);if(cv)pyraDraw3D(cv,V3.rx,V3.ry)});return}
+  if(isMirror()){['prev3','prev3b'].forEach(function(id){var cv=$(id);if(cv)mirrorDraw3D(cv,V3.rx,V3.ry)});return}
   var n=nOf();if(!n)return;
   var fc=faces3(n);['prev3','prev3b'].forEach(function(id){var cv=$(id);if(cv)draw3D(cv,fc,n,V3.rx,V3.ry)})}
 function pv3Size(){
   var w=window.innerWidth,hh=window.innerHeight,cam=isCam();
-  var sz=Math.round(Math.max(72,Math.min(cam?104:134,Math.min(w*0.3,hh*(cam?0.15:0.17)))));
+  var sz=Math.round(cam?Math.max(72,Math.min(104,Math.min(w*0.3,hh*0.15))):Math.max(80,Math.min(150,w-200,hh*0.2)));
   ['prev3','prev3b'].forEach(function(id){var cv=$(id);if(cv)cv._sz=sz});draw3All()}
 function kick3(V,redraw){
   if(V.raf)return;
@@ -963,7 +1071,7 @@ function ownScrSheet(){
   var paste=h('button',{cls:'chip',text:'PASTE',onclick:function(){
     if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(x){ta.value=x;upd()}).catch(function(){toast('Long-press the box, then paste')})}
     else toast('Long-press the box, then paste')}});
-  openSheet('YOUR OWN SCRAMBLE',[h('div',{cls:'f'},[h('label',{text:'SCRAMBLE FOR '+({'222':'2x2','333':'3x3','444':'4x4','555':'5x5','666':'6x6','777':'7x7','pyra':'PYRAMINX','mega':'MEGAMINX','skewb':'SKEWB'}[S().puzzle]||'THIS PUZZLE')}),ta]),info,
+  openSheet('YOUR OWN SCRAMBLE',[h('div',{cls:'f'},[h('label',{text:'SCRAMBLE FOR '+({'222':'2x2','333':'3x3','444':'4x4','555':'5x5','666':'6x6','777':'7x7','pyra':'PYRAMINX','mega':'MEGAMINX','skewb':'SKEWB','mirror':'MIRROR CUBE'}[S().puzzle]||'THIS PUZZLE')}),ta]),info,
     h('div',{cls:'setNote',text:'Moves like R U R\' F2 D L\' B, wide moves Rw / 3Rw. New scramble brings back a random one.'})],
     [h('button',{cls:'chip',text:'CANCEL',onclick:closeSheet}),paste,h('button',{cls:'chip fill',text:'USE IT',onclick:function(){
       var t=cleanScr(ta.value);if(!t){toast('Type a scramble first');return}
@@ -975,7 +1083,7 @@ function newScramble(keepPrev){
   cur.scr=makeScramble(S().puzzle);renderScramble()}
 function renderScramble(){$('scrTxt').textContent=cur.scr;$('scrTxt').classList.toggle('long',cur.scr.length>70);drawPreview();vidD()}
 var padEl=$('pad'),timeEl=$('time'),subEl=$('sub');
-function setTime(t){t=String(t);var m=!isCam()&&/^(.*)(\.\d+)$/.exec(t);if(m)timeEl.innerHTML=m[1]+'<span class="dc">'+m[2]+'</span>';else timeEl.textContent=t}
+function setTime(t){t=String(t);if(t==='...'){timeEl.innerHTML='<span class="hd"><i></i><i></i><i></i></span>';return}var m=!isCam()&&/^(.*)(\.\d+)$/.exec(t);if(m)timeEl.innerHTML=m[1]+'<span class="dc">'+m[2]+'</span>';else timeEl.textContent=t}
 function setPad(cls,time,sub){
   padEl.className=cls||'';if(time!=null){setTime(time);fitTime()}subEl.textContent=sub||'';vidT()}
 function idleView(){
@@ -1018,14 +1126,17 @@ function press(){
   var s=cur.state;
   if(s!=='run')cur.sup=false;   /* v2.13 FIX: a leftover "ignore the next release" flag (stop by touching outside the pad or by another key) made the next hold turn green and then never start */
   if(ST.input==='type'&&s==='idle'&&!isCam()){editSolve(null);return}
+  if(s!=='run'&&performance.now()<(cur.lockT||0)){cur.deaf=true;return}   /* v2.15.5 FIX: an accidental 2nd tap right after a stop started a new hold / inspection. Taps in the first 0.6 s after a solve ends are ignored (press AND its release) */
+  cur.deaf=false;
   if(s==='run'){if(cur.ext)return;stopSolve();cur.sup=true;return}
   if(s==='idle'){
-    if(ST.insp){cur.armInsp=true;return}
+    if(INSP()){cur.armInsp=true;return}
     cur.state='hold';setPad('hold',null,'HOLD...');cur.holdTO=setTimeout(function(){if(cur.state==='hold'){cur.state='ready';setPad('ready',null,'RELEASE TO START');buzz(15)}},ST.hold)}
   else if(s==='insp'){
     cur.state='insphold';padEl.className='hold';subEl.textContent='HOLD...';vidT();
     cur.holdTO=setTimeout(function(){if(cur.state==='insphold'){cur.state='inspready';padEl.className='ready';subEl.textContent='RELEASE TO START';vidT();buzz(15)}},ST.hold)}}
 function release(){
+  if(cur.deaf){cur.deaf=false;return}
   if(cur.sup){cur.sup=false;return}
   var s=cur.state;clearTimeout(cur.holdTO);
   if(s==='idle'&&cur.armInsp){cur.armInsp=false;startInspection();return}
@@ -1054,16 +1165,17 @@ function inspLoop(){
   cur.raf=requestAnimationFrame(inspLoop)}
 function startSolve(pen){
   cur.pen=pen;cur.state='run';cur.t0=performance.now();cur.lastId=null;cancelAnimationFrame(cur.raf);
-  setPad('run',ST.show==='hidden'?'...':'0.00','SOLVING'+(pen===1?' · +2':pen===2?' · DNF':''));bgMode(3);buzz(25);runLoop()}
+  setPad('run',(ST.show==='hidden'||ST.hideTm)?'...':'0.00','SOLVING'+(pen===1?' · +2':pen===2?' · DNF':''));bgMode(3);buzz(25);runLoop()}
 function runLoop(){
   if(cur.state!=='run')return;
   var ms=performance.now()-cur.t0;
-  if(ST.show==='live')setTime(fmt(ms));else if(ST.show==='sec')setTime(String(Math.floor(ms/1000)));
+  if(ST.hideTm){}else if(ST.show==='live')setTime(fmt(ms));else if(ST.show==='sec')setTime(String(Math.floor(ms/1000)));
   fitTime();cur.raf=requestAnimationFrame(runLoop)}
 function stopSolve(){
   var ms=Math.round(performance.now()-cur.t0);cancelAnimationFrame(cur.raf);cur.state='idle';buzz(35);
   addSolve(ms,cur.pen,false)}
 function addSolve(ms,pen,auto){
+  cur.lockT=performance.now()+600;cur.armInsp=false;
   var ses=S(),list=ses.solves,before=stats(list),sv={id:uid(),t:ms,p:pen,sc:cur.scr,ts:Date.now(),note:''};
   list.push(sv);persist();cur.lastId=sv.id;var after=stats(list),msg=null;
   if(pen!==2){
@@ -1072,7 +1184,7 @@ function addSolve(ms,pen,auto){
     if(!msg&&after.ao12!==null&&after.ao12!==Infinity&&before.b12!==null&&after.ao12<before.b12)msg='NEW BEST AO12!'}
   newScramble(false);idleView();renderAll();bgMode(0);
   if(msg){toast(msg);bgBurst();buzz(120);beep(988,90);setTimeout(function(){beep(1318,140)},110)}
-  checkAch(false,msg?1900:0);bkNudge(msg);TCA.emit('solve',sv)}
+  if(!isCam()){checkAch(false,msg?1900:0);bkNudge(msg);TCA.emit('solve',sv)}}
 
 /* ====================================================================== external timers: Stackmat (audio cable), GAN-protocol Bluetooth timers, learned buttons
    The app side (Kotlin) decodes the signal and calls window.tcaDev(event, ms): hold, ready, cancel, run, stop, reset, link, lvl, err.
@@ -1080,9 +1192,9 @@ function addSolve(ms,pen,auto){
 var dev={link:0,lvl:0,log:[],mon:null};
 var DEVN={screen:'SCREEN + KEYBOARD',stack:'STACKMAT (AUDIO CABLE)',gan:'GAN SMART TIMER (BLUETOOTH)'};
 function idleHint(){
-  if(ST.dev==='stack')return dev.link?(ST.insp?'TAP FOR INSPECTION, THEN HANDS ON THE PADS':'STACKMAT READY · HANDS ON THE PADS'):'STACKMAT: WAITING FOR THE SIGNAL';
-  if(ST.dev==='gan')return dev.link?(ST.insp?'TAP FOR INSPECTION, THEN HANDS ON THE TIMER':'TIMER CONNECTED · HANDS ON THE TIMER'):'SEARCHING FOR THE BLUETOOTH TIMER...';
-  return ST.insp?'TAP TO START INSPECTION':'HOLD, RELEASE TO START'}
+  if(ST.dev==='stack')return dev.link?(INSP()?'TAP FOR INSPECTION, THEN HANDS ON THE PADS':'STACKMAT READY · HANDS ON THE PADS'):'STACKMAT: WAITING FOR THE SIGNAL';
+  if(ST.dev==='gan')return dev.link?(INSP()?'TAP FOR INSPECTION, THEN HANDS ON THE TIMER':'TIMER CONNECTED · HANDS ON THE TIMER'):'SEARCHING FOR THE BLUETOOTH TIMER...';
+  return INSP()?'TAP TO START INSPECTION':'HOLD, RELEASE TO START'}
 function devApply(){dev.link=0;dev.lvl=0;nat('devSet',ST.dev==='stack'||ST.dev==='gan'?ST.dev:'')}
 function devLog(t){dev.log.unshift(t);if(dev.log.length>14)dev.log.pop();devMon()}
 function devMon(){
@@ -1096,10 +1208,10 @@ function extEvent(ev,ms){
   if(ST.dev==='screen'||sheetWrap.classList.contains('on'))return;
   var s=cur.state,insp=s==='insp'||s==='insphold'||s==='inspready';
   if(ev==='hold'){
-    if(s==='idle'&&!ST.insp){cur.state='hold';setPad('hold',null,'HOLD...')}
+    if(s==='idle'&&!INSP()){cur.state='hold';setPad('hold',null,'HOLD...')}
     else if(s==='insp'){cur.state='insphold';padEl.className='hold';subEl.textContent='HOLD...';vidT()}
   }else if(ev==='ready'){
-    if((s==='idle'&&!ST.insp)||s==='hold'){cur.state='ready';setPad('ready',null,'RELEASE TO START');buzz(15)}
+    if((s==='idle'&&!INSP())||s==='hold'){cur.state='ready';setPad('ready',null,'RELEASE TO START');buzz(15)}
     else if(s==='insp'||s==='insphold'){cur.state='inspready';padEl.className='ready';subEl.textContent='RELEASE TO START';vidT();buzz(15)}
   }else if(ev==='cancel'||ev==='reset'){
     if(s==='hold'||s==='ready'){cur.state='idle';idleView()}
@@ -1148,8 +1260,8 @@ var sideDirty=0;
 function sideShown(){var b=$('sideBody');return !!(b&&b.offsetParent!==null)}
 function renderAll(){renderChips();renderMini();renderLast();renderInfo();if(sideShown()){sideDirty=0;renderSide()}else sideDirty=1;vidD();}
 window.addEventListener('resize',function(){clearTimeout(renderAll.rt);renderAll.rt=setTimeout(function(){if(sideDirty&&sideShown()){sideDirty=0;renderSide()}},200)});
-function renderChips(){$('nTitle').textContent=puzName(S().puzzle);$('nSub').textContent=S().name;$('nIns').classList.toggle('on',!!ST.insp);
-  $('bPuz').textContent=puzName(S().puzzle);$('bSes').textContent=S().name;$('bInsp').classList.toggle('on',!!ST.insp);$('bInsp').textContent=ST.insp?'INSP 15':(isCam()?'INSP':'INSP OFF')}
+function renderChips(){$('nTitle').textContent=puzName(S().puzzle);$('nSub').textContent=S().name;$('nIns').classList.toggle('on',INSP());
+  $('bPuz').textContent=puzName(S().puzzle);$('bSes').textContent=S().name;$('bInsp').classList.toggle('on',INSP());$('bInsp').textContent=INSP()?'INSP 15':'INSP OFF'}
 function renderInfo(){
   var l=S().solves,n=l.length,s=stats(l),i,ok=[],sd='--';
   for(i=0;i<n;i++){var e=eff(l[i]);if(e!==Infinity)ok.push(e)}
@@ -1158,7 +1270,7 @@ function renderInfo(){
   var rows=function(a){return a.map(function(r){return '<div>'+r[0]+': '+r[1]+'</div>'}).join('')};
   $('stL').innerHTML=rows([['Deviation',sd],['Mean',q(s.mean)],['Best',q(s.best)],['Count',n.toLocaleString('en-US')]]);
   $('stR').innerHTML=rows([['Ao5',q(s.ao5)],['Ao12',q(s.ao12)],['Ao50',q(a50)],['Ao100',q(s.ao100)]]);
-  var rc=l.slice(-5).map(function(x){return '<div>'+fmtSolve(x)+'</div>'}).join('');
+  var rc=l.slice(-5).reverse().map(function(x){return '<div>'+fmtSolve(x)+'</div>'}).join('');
   $('recList').innerHTML=rc;$('recent').style.visibility=n?'visible':'hidden'}
 function renderMini(){
   var s=stats(S().solves),pb=function(a,b){return a!==null&&a!==Infinity&&b!==null&&a<=b};
@@ -1176,7 +1288,7 @@ var shown=150;
 function renderSide(){
   var body=$('sideBody');body.innerHTML='';
   var sv=sideView();if(sv==='stats')renderStats(body);else if(sv==='profile')renderProfile(body);else if((sv==='learn'||sv==='shop')&&TCA.views[sv]){try{TCA.views[sv](body)}catch(e){body.appendChild(h('div',{cls:'empty',text:sv.toUpperCase()+' could not load: '+e.message}))}}else renderHistory(body)}
-var hFilter='all',hQ='',sScope='session',sTab='trend',sRange=200,sLay={dots:1,pb:1,a5:1,a12:1};
+var hiAo5=false,hiScroll=false,hFilter='all',hQ='',sScope='session',sTab='trend',sRange=200,sLay={dots:1,pb:1,a5:1,a12:1};
 function dayKey(ts){var d=new Date(ts);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
 function dayLabel(ts){
   if(!ts)return'Earlier';
@@ -1200,11 +1312,16 @@ function renderHistory(body){
   body.appendChild(h('div',{cls:'hdr2'},[
     h('div',{cls:'hdT'},[h('b',{text:puzName(S().puzzle)+' · '+S().name}),h('span',{text:n+' solves'+(st.mean!==null?' · mean '+fmt(st.mean,true):'')})]),
     h('span',{cls:'sp'}),h('button',{cls:'chip',text:cam?'+':'+ ADD',onclick:function(){editSolve(null)}})]));
-  if(n)body.appendChild(h('div',{cls:'pills'},[pill('AO5',fa(st.ao5)),pill('AO12',fa(st.ao12)),pill('BEST',st.best===null?'--':fmt(st.best))]));
+  var hiSet={},hiEnd=-1;if(hiAo5&&n>=5){hiEnd=bestAoWin(list,5);for(i=hiEnd-4;i<=hiEnd&&hiEnd>=0;i++)hiSet[i]=1}
+  var pb5=pill('BEST AO5',fa(st.b5));
+  if(st.b5!==null){pb5.classList.add('tap');pb5.classList.toggle('on',hiAo5);pb5.title='Tap to mark the 5 solves of your best Ao5';
+    pb5.addEventListener('click',function(){hiAo5=!hiAo5;hiScroll=hiAo5;hFilter='all';hQ='';if(hiAo5){var e5=bestAoWin(list,5);shown=Math.max(shown,n-e5+10)}renderSide()})}
+  if(n)body.appendChild(h('div',{cls:'pills'},[pill('AO5',fa(st.ao5)),pb5,pill('AO12',fa(st.ao12)),pill('BEST',st.best===null?'--':fmt(st.best))]));
+  if(n&&hiAo5&&hiEnd>=0)body.appendChild(h('div',{cls:'hiNote',text:'Gold frame = the 5 solves of your best Ao5 ('+fa(st.b5)+'). Tap BEST AO5 again to hide.'}));
   var q=h('input',{type:'text',cls:'hq',placeholder:'Search a time or a note',autocomplete:'off',autocapitalize:'off',spellcheck:'false'});q.value=hQ;
   var box=h('div',{cls:'list'}),chips=h('div',{cls:'fch'});
-  [['all','ALL'],['pb','PB'],['p2','+2'],['dnf','DNF'],['note','NOTES']].forEach(function(o){
-    var b=h('button',{cls:'chip'+(hFilter===o[0]?' on':''),text:o[1],onclick:function(){hFilter=o[0];shown=150;Array.prototype.forEach.call(chips.children,function(c,j){c.classList.toggle('on',['all','pb','p2','dnf','note'][j]===hFilter)});fill()}});chips.appendChild(b)});
+  [['all','ALL'],['pb','PB'],['p2','+2'],['dnf','DNF'],['note','NOTES'],['ao5','AO5']].forEach(function(o){
+    var b=h('button',{cls:'chip'+(hFilter===o[0]?' on':''),text:o[1],onclick:function(){hFilter=o[0];shown=150;Array.prototype.forEach.call(chips.children,function(c,j){c.classList.toggle('on',['all','pb','p2','dnf','note','ao5'][j]===hFilter)});fill()}});chips.appendChild(b)});
   if(n){body.appendChild(q);body.appendChild(chips)}
   body.appendChild(box);
   q.addEventListener('input',function(){hQ=q.value;shown=150;fill()});
@@ -1213,9 +1330,30 @@ function renderHistory(body){
     if(hFilter==='pb'&&!pbAt[j])return false;if(hFilter==='p2'&&s.p!==1)return false;if(hFilter==='dnf'&&s.p!==2)return false;if(hFilter==='note'&&!s.note)return false;
     if(hQ){var t=hQ.toLowerCase();if(fmtSolve(s).toLowerCase().indexOf(t)<0&&String(s.note||'').toLowerCase().indexOf(t)<0)return false}
     return true}
+
+  /* v2.15.7 AO5 tab: every 5 solves in a row (1-5, 6-10, 11-15 ...) get their own Ao5, newest first */
+  function fillAo5(){
+    var nb=Math.floor(n/5);
+    if(!nb){box.appendChild(h('div',{cls:'empty',text:'Every 5 solves make one Ao5 and it shows here. You have '+n+' solve'+(n===1?'':'s')+' so far.'}));return}
+    var vals=[],bestV=Infinity,b;
+    for(b=0;b<nb;b++){var v=aoAt(list,b*5+4,5);vals.push(v);if(v!==null&&v!==Infinity&&v<bestV)bestV=v}
+    box.appendChild(h('div',{cls:'dayH'},[h('b',{text:nb+' Ao5 · every 5 solves'}),h('span',{text:bestV===Infinity?'':'best '+fmt(bestV,true)})]));
+    var grid=h('div',{cls:'tiles ao5g'});box.appendChild(grid);
+    for(b=nb-1;b>=0;b--)(function(b){
+      var a=vals[b],i0=b*5,sl=list.slice(i0,i0+5),ef=sl.map(eff),bi=0,wi=0,k;
+      for(k=1;k<5;k++){if(ef[k]<ef[bi])bi=k;if(ef[k]>ef[wi])wi=k}
+      if(bi===wi)wi=bi===0?1:0;
+      var parts=sl.map(function(s,k){var t=fmtSolve(s);return(k===bi||k===wi)?'('+t+')':t});
+      var isB=a!==null&&a!==Infinity&&a===bestV;
+      var t=h('div',{cls:'tile ao5t'+(a===Infinity?' dnf':isB?' pb':'')},[h('small',{text:'#'+(i0+1)+' - #'+(i0+5)}),h('b',{text:fa(a)}),h('em',{cls:'ao5s',text:parts.join('  ')}),isB?h('span',{cls:'bd',text:'BEST'}):null]);
+      t.addEventListener('click',function(){
+        var rows=sl.map(function(s,k){return h('div',{text:(k+1)+'.  '+((k===bi||k===wi)?'('+fmtSolve(s)+')':fmtSolve(s))+(s.note?'   ✎ '+s.note:''),style:'padding:.25rem 0;font-variant-numeric:tabular-nums'})});
+        openSheet('AO5 #'+(i0+1)+' - #'+(i0+5),[h('div',{text:'Ao5  '+fa(a),style:'font-weight:900;font-size:1.3rem;color:var(--a)'}),h('div',{text:'Mean of the 3 middle solves. The fastest and slowest are in brackets.',style:'color:var(--mu);font-size:.72rem;margin-bottom:.3rem'})].concat(rows),[h('button',{cls:'chip fill',text:'CLOSE',onclick:closeSheet})])});
+      grid.appendChild(t)})(b)}
   function fill(){
     box.innerHTML='';
     if(!n){box.appendChild(h('div',{cls:'empty',text:'No solves yet. Hold the timer, release, solve, tap to stop.'}));return}
+    if(hFilter==='ao5'){fillAo5();return}
     var idx=[];for(var j=n-1;j>=0;j--)if(match(j))idx.push(j);
     if(!idx.length){box.appendChild(h('div',{cls:'empty',text:'No solve matches.'}));return}
     var lastK=null,grid=null,upto=Math.min(idx.length,shown);
@@ -1224,18 +1362,19 @@ function renderHistory(body){
       if(k!==lastK){lastK=k;var dd=days[k];
         box.appendChild(h('div',{cls:'dayH'},[h('b',{text:dayLabel(s.ts)}),h('span',{text:dd.n+' solves'+(dd.ok?' · mean '+fmt(dd.sum/dd.ok,true)+' · best '+fmt(dd.best):'')})]));
         grid=h('div',{cls:'tiles'});box.appendChild(grid)}
-      var e=eff(s),cls='tile'+(s.p===2?' dnf':pbAt[j]?' pb':(st.mean!==null&&e<st.mean?' fast':''));
+      var e=eff(s),cls='tile'+(s.p===2?' dnf':pbAt[j]?' pb':(st.mean!==null&&e<st.mean?' fast':''))+(hiSet[j]?' hi':'');
       var bd=pbAt[j]?'PB':s.p===1?'+2':s.note?'✎':'';
       var t=h('div',{cls:cls},[h('small',{text:'#'+(j+1)}),h('b',{text:s.p===2?'DNF':fmt(e)}),bd?h('span',{cls:'bd',text:bd}):null]);
       t.addEventListener('click',function(){editSolve(s.id)});grid.appendChild(t)})(idx[c]);
     if(idx.length>upto)box.appendChild(h('button',{cls:'chip',style:'margin:.6rem auto;display:block',text:'SHOW MORE ('+(idx.length-upto)+')',onclick:function(){shown+=150;fill()}}))}
-  fill()}
+  fill();
+  if(hiScroll){hiScroll=false;var t0=body.querySelector('.tile.hi');if(t0)setTimeout(function(){try{t0.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},60)}}
 
 /* STATS: scope (session / all sessions of this puzzle / today), then TREND, AVERAGES or SPREAD */
 function scopeList(){
   if(sScope==='session')return S().solves;
   var all=[],puz=S().puzzle;
-  DB.sessions.forEach(function(se){if(se.puzzle===puz)all=all.concat(se.solves)});
+  if(isCam())all=DB.cam.solves.slice();else DB.sessions.forEach(function(se){if(se.puzzle===puz)all=all.concat(se.solves)});
   all.sort(function(a,b){return(a.ts||0)-(b.ts||0)});
   if(sScope==='today'){var d0=new Date();d0.setHours(0,0,0,0);var t0=d0.getTime();return all.filter(function(s){return(s.ts||0)>=t0})}
   return all}
@@ -1327,11 +1466,11 @@ var RANKS=[[0,'ROOKIE'],[30,'BEGINNER'],[90,'SOLVER'],[180,'SPEEDCUBER'],[320,'E
 var TIERN={1:'BRONZE',2:'SILVER',3:'GOLD',4:'DIAMOND'},TPTS={1:10,2:25,3:50,4:100};
 /* everything the achievements need, worked out from all sessions */
 function profData(all){
-  var D={n:0,ms:0,best:{},ao5:{},ao12:{},puz:{},days:{},ses:0,streak:0,clean:0,maxDay:0},i,j,k;
+  var D={n:0,ms:0,best:{},ao5:{},ao12:{},puz:{},pn:{},days:{},ses:0,streak:0,clean:0,maxDay:0},i,j,k;
   var dayCount={},runClean=0;
   for(i=0;i<DB.sessions.length;i++){
     var ss=DB.sessions[i],pz=ss.puzzle,L=ss.solves.filter(function(v){return all||(!v.m&&(v.ts||0)>=PROF.base)});runClean=0;
-    if(L.length){D.puz[pz]=1;D.ses++}
+    if(L.length){D.puz[pz]=1;D.ses++;D.pn[pz]=(D.pn[pz]||0)+L.length}
     for(j=0;j<L.length;j++){
       var v=eff(L[j]);D.n++;
       if(v===Infinity)runClean=0;else{
@@ -1366,7 +1505,7 @@ var ACH=[
  ['p22','🧩','Tiny Cube','Solve a 2x2 in under 5 seconds.',2,function(D){return below(D.best['222'],4990)}],
  ['v3','🎨','Explorer','Solve 3 different puzzles.',1,function(D){return cnt(D.nPuz,3)}],
  ['v6','🌍','All-Rounder','Solve 6 different puzzles.',2,function(D){return cnt(D.nPuz,6)}],
- ['v9','🏆','Puzzle Master','Solve all 9 puzzles.',4,function(D){return cnt(D.nPuz,9)}],
+ ['v9','🏆','Puzzle Master','Solve 9 different puzzles.',4,function(D){return cnt(D.nPuz,9)}],
  ['cl12','✅','Clean Run','12 solves in a row without a DNF.',1,function(D){return cnt(D.clean,12)}],
  ['cl50','🛡️','Unbreakable','50 solves in a row without a DNF.',3,function(D){return cnt(D.clean,50)}],
  ['d3','📅','3-Day Streak','Solve on 3 days in a row.',1,function(D){return cnt(D.streak,3)}],
@@ -1375,8 +1514,87 @@ var ACH=[
  ['day50','🏃','Marathon','Record 50 solves in a single day.',2,function(D){return cnt(D.maxDay,50)}],
  ['h1','⏱️','One Hour In','Spend 1 hour solving in total.',2,function(D){return cnt(Math.floor(D.ms/1000),3600)}],
  ['ses3','🗂️','Organised','Have 3 sessions.',1,function(D){return cnt(D.ses,3)}],
+ ['s250','🎖️','Quarter Thousand','Record 250 solves.',2,function(D){return cnt(D.n,250)}],
+ ['s2500','🏛️','Hall of Fame','Record 2,500 solves.',4,function(D){return cnt(D.n,2500)}],
+ ['s5000','🌌','Cube Legend','Record 5,000 solves.',4,function(D){return cnt(D.n,5000)}],
+ ['t45','🐌','Sub-45','Solve a 3x3 in under 45 seconds.',1,function(D){return below(D.best['333'],44990)}],
+ ['t25','🏎️','Sub-25','Solve a 3x3 in under 25 seconds.',2,function(D){return below(D.best['333'],24990)}],
+ ['t12','🛸','Sub-12','Solve a 3x3 in under 12 seconds.',3,function(D){return below(D.best['333'],11990)}],
+ ['t8','☄️','Sub-8','Solve a 3x3 in under 8 seconds.',4,function(D){return below(D.best['333'],7990)}],
+ ['a45','🧭','Getting There','Get a 3x3 ao5 under 45 seconds.',1,function(D){return below(D.ao5['333'],44990)}],
+ ['a25','🎖️','Smooth Operator','Get a 3x3 ao5 under 25 seconds.',2,function(D){return below(D.ao5['333'],24990)}],
+ ['a5u15','💫','Fast Average','Get a 3x3 ao5 under 15 seconds.',3,function(D){return below(D.ao5['333'],14990)}],
+ ['a5u10','🌠','Elite Average','Get a 3x3 ao5 under 10 seconds.',4,function(D){return below(D.ao5['333'],9990)}],
+ ['a12u25','📈','Rock Steady','Get a 3x3 ao12 under 25 seconds.',3,function(D){return below(D.ao12['333'],24990)}],
+ ['p2u3','🧊','Pocket Cube Pro','Solve a 2x2 in under 3 seconds.',3,function(D){return below(D.best['222'],2990)}],
+ ['p4','🔷','Four By Four','Solve a 4x4 in under 2 minutes.',2,function(D){return below(D.best['444'],119990)}],
+ ['p5','🔶','Five By Five','Solve a 5x5 in under 3 minutes.',3,function(D){return below(D.best['555'],179990)}],
+ ['pyr','🔺','Pyramid Scheme','Solve a Pyraminx in under 15 seconds.',2,function(D){return below(D.best['pyra'],14990)}],
+ ['skw','💠','Skewb Star','Solve a Skewb in under 10 seconds.',2,function(D){return below(D.best['skewb'],9990)}],
+ ['cl100','🔒','Untouchable','100 solves in a row without a DNF.',4,function(D){return cnt(D.clean,100)}],
+ ['d14','🔁','Two Week Streak','Solve on 14 days in a row.',3,function(D){return cnt(D.streak,14)}],
+ ['d60','🗿','Iron Will','Solve on 60 days in a row.',4,function(D){return cnt(D.streak,60)}],
+ ['nd30','🗓️','Thirty Days','Solve on 30 different days.',3,function(D){return cnt(D.nDays,30)}],
+ ['nd100','📆','Hundred Days','Solve on 100 different days.',4,function(D){return cnt(D.nDays,100)}],
+ ['day100','🥇','Century Day','Record 100 solves in a single day.',3,function(D){return cnt(D.maxDay,100)}],
+ ['h5','⌛','Five Hours In','Spend 5 hours solving in total.',3,function(D){return cnt(Math.floor(D.ms/1000),18000)}],
+ ['h24','⏳','A Full Day','Spend 24 hours solving in total.',4,function(D){return cnt(Math.floor(D.ms/1000),86400)}],
+ ['ses10','📚','Archivist','Have 10 sessions.',2,function(D){return cnt(D.ses,10)}],
  ['name','📛','Make It Yours','Set your profile name.',1,function(){return[PROF.ev&&PROF.ev.name?1:0,1]}],
- ['logo','🖼️','Show Your Colours','Add your own logo to your profile.',1,function(){return[PROF.ev&&PROF.ev.logo?1:0,1]}]];
+ ['logo','🖼️','Show Your Colours','Add your own logo to your profile.',1,function(){return[PROF.ev&&PROF.ev.logo?1:0,1]}],
+ /* ---- v2.17: Mirror Cube + more achievements ---- */
+ ['mir1','🪞','First Reflection','Record your first Mirror Cube solve.',1,function(D){return cnt(D.pn['mirror']||0,1)}],
+ ['mir10','🔲','Bumpy Start','Record 10 Mirror Cube solves.',1,function(D){return cnt(D.pn['mirror']||0,10)}],
+ ['mir50','🔳','Shape Shifter','Record 50 Mirror Cube solves.',2,function(D){return cnt(D.pn['mirror']||0,50)}],
+ ['mir100','🥈','Mirror Master','Record 100 Mirror Cube solves.',3,function(D){return cnt(D.pn['mirror']||0,100)}],
+ ['mir250','🏅','Silver Legend','Record 250 Mirror Cube solves.',4,function(D){return cnt(D.pn['mirror']||0,250)}],
+ ['mirt90','🪙','Mirror Under 90','Solve a Mirror Cube in under 90 seconds.',1,function(D){return below(D.best['mirror'],89990)}],
+ ['mirt60','🔘','Mirror Under 60','Solve a Mirror Cube in under 60 seconds.',2,function(D){return below(D.best['mirror'],59990)}],
+ ['mirt30','✨','Mirror Under 30','Solve a Mirror Cube in under 30 seconds.',3,function(D){return below(D.best['mirror'],29990)}],
+ ['mirt15','💠','Mirror Under 15','Solve a Mirror Cube in under 15 seconds.',4,function(D){return below(D.best['mirror'],14990)}],
+ ['mira60','📐','Mirror Average 60','Get a Mirror Cube ao5 under 60 seconds.',2,function(D){return below(D.ao5['mirror'],59990)}],
+ ['mira30','🔆','Mirror Average 30','Get a Mirror Cube ao5 under 30 seconds.',3,function(D){return below(D.ao5['mirror'],29990)}],
+ ['mira20','🌗','Mirror Average 20','Get a Mirror Cube ao5 under 20 seconds.',4,function(D){return below(D.ao5['mirror'],19990)}],
+ ['v10','🌐','Complete Collection','Solve all 10 puzzles, Mirror Cube included.',4,function(D){return cnt(D.nPuz,10)}],
+ ['s25','🌱','Twenty Five','Record 25 solves.',1,function(D){return cnt(D.n,25)}],
+ ['s750','🎪','Three Quarters','Record 750 solves.',3,function(D){return cnt(D.n,750)}],
+ ['s2000','🗻','Two Thousand','Record 2,000 solves.',4,function(D){return cnt(D.n,2000)}],
+ ['s10000','🌋','Ten Thousand','Record 10,000 solves.',4,function(D){return cnt(D.n,10000)}],
+ ['t7','🌩️','Sub-7','Solve a 3x3 in under 7 seconds.',4,function(D){return below(D.best['333'],6990)}],
+ ['t6','🪐','Sub-6','Solve a 3x3 in under 6 seconds.',4,function(D){return below(D.best['333'],5990)}],
+ ['a5u8','🌌','Single Digit Average','Get a 3x3 ao5 under 8 seconds.',4,function(D){return below(D.ao5['333'],7990)}],
+ ['a12u20','📊','Steady Twenty','Get a 3x3 ao12 under 20 seconds.',3,function(D){return below(D.ao12['333'],19990)}],
+ ['a12u12','🎓','Twelve Flat','Get a 3x3 ao12 under 12 seconds.',4,function(D){return below(D.ao12['333'],11990)}],
+ ['p2u2','🔹','Lightning Pocket','Solve a 2x2 in under 2 seconds.',4,function(D){return below(D.best['222'],1990)}],
+ ['p2a5','🔸','Pocket Average','Get a 2x2 ao5 under 5 seconds.',3,function(D){return below(D.ao5['222'],4990)}],
+ ['p4u90','🟦','Four Fast','Solve a 4x4 in under 90 seconds.',3,function(D){return below(D.best['444'],89990)}],
+ ['p4u60','🟪','Four Faster','Solve a 4x4 in under 60 seconds.',4,function(D){return below(D.best['444'],59990)}],
+ ['p5u120','🟧','Five Fast','Solve a 5x5 in under 2 minutes.',4,function(D){return below(D.best['555'],119990)}],
+ ['p6','⬛','Six By Six','Solve a 6x6 in under 6 minutes.',3,function(D){return below(D.best['666'],359990)}],
+ ['p7','🟫','Seven By Seven','Solve a 7x7 in under 10 minutes.',3,function(D){return below(D.best['777'],599990)}],
+ ['mg3','🔯','Megaminx Rookie','Solve a Megaminx in under 3 minutes.',2,function(D){return below(D.best['mega'],179990)}],
+ ['mg1','🌸','Megaminx Pro','Solve a Megaminx in under 90 seconds.',4,function(D){return below(D.best['mega'],89990)}],
+ ['pyr8','🔻','Pyramid Rush','Solve a Pyraminx in under 8 seconds.',3,function(D){return below(D.best['pyra'],7990)}],
+ ['pyr5','🏔️','Pyramid King','Solve a Pyraminx in under 5 seconds.',4,function(D){return below(D.best['pyra'],4990)}],
+ ['skw5','🔷','Skewb Speed','Solve a Skewb in under 5 seconds.',3,function(D){return below(D.best['skewb'],4990)}],
+ ['skw3','💎','Skewb Master','Solve a Skewb in under 3 seconds.',4,function(D){return below(D.best['skewb'],2990)}],
+ ['v2','🎲','Two Puzzles','Solve 2 different puzzles.',1,function(D){return cnt(D.nPuz,2)}],
+ ['v5','🧭','Five Puzzles','Solve 5 different puzzles.',2,function(D){return cnt(D.nPuz,5)}],
+ ['cl25','🧱','Twenty-Five Clean','25 solves in a row without a DNF.',2,function(D){return cnt(D.clean,25)}],
+ ['cl200','🏰','Fortress','200 solves in a row without a DNF.',4,function(D){return cnt(D.clean,200)}],
+ ['d5','🌤️','Five Day Streak','Solve on 5 days in a row.',2,function(D){return cnt(D.streak,5)}],
+ ['d45','🔥','Forty-Five Days','Solve on 45 days in a row.',4,function(D){return cnt(D.streak,45)}],
+ ['d100','🌟','Hundred Day Streak','Solve on 100 days in a row.',4,function(D){return cnt(D.streak,100)}],
+ ['nd10','🗒️','Ten Days','Solve on 10 different days.',2,function(D){return cnt(D.nDays,10)}],
+ ['nd200','📚','Two Hundred Days','Solve on 200 different days.',4,function(D){return cnt(D.nDays,200)}],
+ ['nd365','🎆','A Whole Year','Solve on 365 different days.',4,function(D){return cnt(D.nDays,365)}],
+ ['day25','☀️','Busy Day','Record 25 solves in a single day.',1,function(D){return cnt(D.maxDay,25)}],
+ ['day200','🌪️','Double Century Day','Record 200 solves in a single day.',4,function(D){return cnt(D.maxDay,200)}],
+ ['h10','⏰','Ten Hours In','Spend 10 hours solving in total.',3,function(D){return cnt(Math.floor(D.ms/1000),36000)}],
+ ['h50','🕰️','Fifty Hours In','Spend 50 hours solving in total.',4,function(D){return cnt(Math.floor(D.ms/1000),180000)}],
+ ['h100','🛕','Hundred Hours In','Spend 100 hours solving in total.',4,function(D){return cnt(Math.floor(D.ms/1000),360000)}],
+ ['ses6','🗃️','Sorted','Have 6 sessions.',2,function(D){return cnt(D.ses,6)}],
+ ['ses25','🏛️','Librarian','Have 25 sessions.',3,function(D){return cnt(D.ses,25)}]];
 function profPts(){var t=0;ACH.forEach(function(a){if(PROF.ach[a[0]]&&!(PROF.ck&&PROF.ck[a[0]]))t+=TPTS[a[4]]});return t}
 function rankOf(pts){var i,r=0;for(i=0;i<RANKS.length;i++)if(pts>=RANKS[i][0])r=i;return r}
 var newAch={};
@@ -1588,28 +1806,148 @@ function pickerSheet(title,items,cur_,onPick,extra){
   var nodes=items.map(function(it){return h('button',{cls:'pk chip'+(it[0]===cur_?' on':''),text:it[1],onclick:function(){closeSheet();onPick(it[0])}})});
   if(extra)nodes.push(extra);openSheet(title,nodes,[h('button',{cls:'chip',text:'CLOSE',onclick:closeSheet})])}
 function delSolve(id){var l=S().solves;for(var i=0;i<l.length;i++)if(l[i].id===id){l.splice(i,1);break}persist();cur.lastId=null;idleView();renderAll()}
+/* SCRAMBLE PICTURE of an old solve: the same 3D cube / flat picture as the timer, drawn from that solve's own scramble (drag to turn, 3D / FLAT button) */
+function solvePic(sc,puz){var po0=PO;if(puz)PO=puz;try{return solvePic0(sc,puz)}finally{PO=po0}}
+function solvePic0(sc,puz){
+  if(!sc||sc.charAt(0)==='(')return null;
+  var n=nOf(),py=isPyra(),sk=isSkewb(),mg=isMega();
+  if(!n&&!py&&!sk&&!mg)return null;
+  var flatOk=!!(n||py),mode=(flatOk&&ST.prevMode==='flat')?'flat':'3d',V={rx:0.5,ry:-0.6,vx:0,vy:0,drag:false,raf:0,tap:0};
+  var cv3=h('canvas',{cls:'spC','aria-label':'Scramble picture, drag to turn'}),cvf=h('canvas',{cls:'spF'}),box=h('div',{cls:'spBox'},[cv3,cvf]);
+  cv3._sz=Math.round(Math.max(130,Math.min(190,window.innerWidth*0.48)));
+  function draw(){
+    var old=cur.scr,po1=PO;if(puz)PO=puz;cur.scr=sc;
+    try{
+      if(mode==='flat'){cv3.style.display='none';cvf.style.display='block';drawNet(cvf,16)}
+      else{cvf.style.display='none';cv3.style.display='block';
+        if(mg)megaDraw3D(cv3,V.rx,V.ry);else if(sk)skewbDraw3D(cv3,V.rx,V.ry);else if(py)pyraDraw3D(cv3,V.rx,V.ry);else if(isMirror())mirrorDraw3D(cv3,V.rx,V.ry,sc);else draw3D(cv3,cubeFaces(n,sc),n,V.rx,V.ry)}
+    }catch(e){}
+    cur.scr=old;PO=po1}
+  if(flatOk){var tg=h('button',{cls:'chip spTg',text:mode==='flat'?'3D':'FLAT',onclick:function(){mode=mode==='flat'?'3d':'flat';tg.textContent=mode==='flat'?'3D':'FLAT';draw()}});box.appendChild(tg)}
+  bind3(cv3,V,draw);draw();return box}
+function repeatScr(sc){closeSheet();if(cur.scr)cur.prev.push(cur.scr);if(cur.prev.length>30)cur.prev.shift();cur.scr=sc;renderScramble();setView('timer');toast('Same scramble ready. Beat it!')}
+function bestAoWin(list,w){var e=effArr(list),b=null,at=-1,k,a;for(k=w-1;k<e.length;k++){a=aoRun(e,k,w);if(a!==Infinity&&(b===null||a<b)){b=a;at=k}}return at}
 function editSolve(id){
   var l=S().solves,s=null;for(var i=0;i<l.length;i++)if(l[i].id===id)s=l[i];
   var pen=s?s.p:0,isNew=!s;
   var ti=h('input',{type:'text',inputmode:'decimal',autocomplete:'off',placeholder:'12.34  or  1:02.5',value:s?fmt(s.t):''}),
       no=h('textarea',{rows:'2',placeholder:'note (optional)'});no.value=s?(s.note||''):'';
+  /* own scramble when adding a time by hand: type or paste it and the scramble picture is drawn right here and saved with the solve */
+  var needScr=isNew||(s&&s.sc&&s.sc.charAt(0)==='('),scTa=null,picHold=null;
+  if(needScr){scTa=h('textarea',{rows:'3',placeholder:"scramble (optional): R U R' U' F2 ...",autocomplete:'off',autocapitalize:'characters',spellcheck:'false'});picHold=h('div',{});
+    scTa.addEventListener('input',function(){var t=cleanScr(scTa.value);picHold.innerHTML='';var p=null;try{p=t?solvePic(t):null}catch(e){}if(p)picHold.appendChild(p)})}
   var pens=h('div',{cls:'segs'}),pb={};
   [[0,'OK'],[1,'+2'],[2,'DNF']].forEach(function(p){var b=h('button',{cls:'chip'+(pen===p[0]?' on':''),text:p[1],onclick:function(){pen=p[0];for(var k in pb)pb[k].classList.toggle('on',+k===pen)}});pb[p[0]]=b;pens.appendChild(b)});
   var del=h('button',{cls:'chip red',text:'DELETE'});
   del.onclick=function(){if(del.getAttribute('data-arm')){closeSheet();delSolve(id)}else{del.setAttribute('data-arm','1');del.textContent='TAP AGAIN';setTimeout(function(){del.removeAttribute('data-arm');del.textContent='DELETE'},2500)}};
   var save=h('button',{cls:'chip fill',text:'SAVE',onclick:function(){
     var ms=parseTime(ti.value);if(ms===null||ms<=0){if(pen===2&&isNew)ms=0;else if(pen===2&&s)ms=s.t;else{toast('Enter a time like 12.34');return}}
-    if(isNew){var sv={id:uid(),t:ms,p:pen,sc:'(added by hand)',ts:Date.now(),m:1,note:no.value.slice(0,200)};l.push(sv)}
-    else{s.t=ms;s.p=pen;s.note=no.value.slice(0,200)}
+    var ownSc=scTa?cleanScr(scTa.value):'';
+    if(isNew){var sv={id:uid(),t:ms,p:pen,sc:ownSc||'(added by hand)',ts:Date.now(),m:1,note:no.value.slice(0,200)};l.push(sv)}
+    else{s.t=ms;s.p=pen;s.note=no.value.slice(0,200);if(ownSc)s.sc=ownSc}
     persist();closeSheet();idleView();renderAll()}});
   var nodes=[h('div',{cls:'f'},[h('label',{text:'TIME'}),ti]),h('div',{cls:'f'},[h('label',{text:'RESULT'}),pens]),h('div',{cls:'f'},[h('label',{text:'NOTE'}),no])];
-  if(s){nodes.push(h('div',{cls:'f'},[h('label',{text:'SCRAMBLE · '+new Date(s.ts).toLocaleString()}),h('div',{cls:'sc',text:s.sc})]))}
+  if(s){var sn=[h('div',{cls:'f'},[h('label',{text:'SCRAMBLE · '+new Date(s.ts).toLocaleString()}),h('div',{cls:'sc',text:s.sc})]),solvePic(s.sc)];
+    if(s.sc&&s.sc.charAt(0)!=='(')sn.push(h('div',{cls:'spAct'},[h('button',{cls:'chip',text:'COPY',onclick:function(){copy(s.sc)}}),h('button',{cls:'chip',text:'↻ REPEAT SCRAMBLE',onclick:function(){repeatScr(s.sc)}})]));
+    sn=sn.filter(Boolean);nodes.splice.apply(nodes,[2,0].concat(sn))}
+  if(needScr)nodes.splice(1,0,h('div',{cls:'f'},[h('label',{text:'SCRAMBLE (OPTIONAL)'}),scTa]),picHold);
   openSheet(isNew?'ADD SOLVE':'SOLVE #'+(l.indexOf(s)+1),nodes,isNew?[h('button',{cls:'chip',text:'CANCEL',onclick:closeSheet}),save]:[del,h('button',{cls:'chip',text:'CANCEL',onclick:closeSheet}),save])}
+/* ====================================================================== SESSION INSIGHTS: progress graph, time histogram, goal tracker, more averages, CSV + summary */
+function insCol(n,d){try{return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||d}catch(e){return d}}
+function insOk(list){var ok=[],i,v;for(i=0;i<list.length;i++){v=eff(list[i]);if(v!==Infinity)ok.push(v)}return ok.sort(function(a,b){return a-b})}
+function insKv(k,v){return h('div',{style:'display:flex;justify-content:space-between;gap:.6rem;padding:.3rem 0;border-bottom:1px solid var(--ln);font-size:.85rem'},[h('span',{text:k,style:'color:var(--mu)'}),h('b',{text:v})])}
+function insDur(ms){var s=Math.round(ms/1000),hh=Math.floor(s/3600),m=Math.floor(s/60)%60,ss=s%60;return hh?hh+'h '+m+'m':m?m+'m '+ss+'s':ss+'s'}
+function insGraph(list){
+  var ok=insOk(list);if(ok.length<2)return null;
+  var W=320,H=160,dpr=2,i,cv=h('canvas',{style:'width:100%;max-width:320px;height:160px;display:block;margin:.4rem auto'});
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  var L=Math.min(200,list.length),off=list.length-L,e=effArr(list);
+  var tx=insCol('--tx','#fff'),mu=insCol('--mu','#999'),ac=insCol('--a','#fc3'),bl=insCol('--b','#38f'),rd=insCol('--red','#f35');
+  var lo=ok[0],med=ok[Math.floor(ok.length/2)],hi=Math.min(ok[ok.length-1],med*2),pad=(hi-lo)*0.08||500;lo=Math.max(0,lo-pad);hi+=pad;
+  var pl=36,pr=6,pt=8,pb=16,pw=W-pl-pr,ph=H-pt-pb;
+  function X(k){return pl+(L<2?0:k*pw/(L-1))}
+  function Y(v){v=Math.max(lo,Math.min(hi,v));return pt+ph-(v-lo)/(hi-lo)*ph}
+  x.font='9px sans-serif';x.lineWidth=1;
+  for(var g=0;g<=3;g++){var gv=lo+(hi-lo)*g/3,gy=Y(gv);x.strokeStyle=mu;x.globalAlpha=.25;x.beginPath();x.moveTo(pl,gy);x.lineTo(W-pr,gy);x.stroke();x.globalAlpha=1;x.fillStyle=mu;x.textAlign='right';x.fillText(fmt(gv,true),pl-3,gy+3)}
+  for(i=0;i<L;i++){var ev=e[off+i];if(ev===Infinity)continue;x.fillStyle=ev>hi?rd:tx;x.globalAlpha=.55;x.beginPath();x.arc(X(i),Y(ev),2,0,6.2832);x.fill()}
+  x.globalAlpha=1;
+  function line(n,col){x.strokeStyle=col;x.lineWidth=1.7;x.beginPath();var on=false,k,a;for(k=0;k<L;k++){a=aoAt(list,off+k,n);if(a===null||a===Infinity){on=false;continue}if(!on){x.moveTo(X(k),Y(a));on=true}else x.lineTo(X(k),Y(a))}x.stroke()}
+  line(12,bl);line(5,ac);
+  x.textAlign='left';x.fillStyle=ac;x.fillText('ao5',pl+2,H-3);x.fillStyle=bl;x.fillText('ao12',pl+28,H-3);
+  x.fillStyle=mu;x.textAlign='right';x.fillText('last '+L+' solves',W-pr,H-3);
+  return cv}
+function insHist(list){
+  var ok=insOk(list);if(ok.length<5)return null;
+  var lo=ok[0],hi=Math.max(ok[Math.floor((ok.length-1)*0.95)],lo+1000),B=10,w=(hi-lo)/B,bins=[],i,mx=0;
+  for(i=0;i<B;i++)bins.push(0);
+  ok.forEach(function(v){var k=Math.min(B-1,Math.floor((v-lo)/w));bins[k]++});
+  bins.forEach(function(c){if(c>mx)mx=c});
+  var bars=h('div',{style:'display:flex;align-items:flex-end;gap:3px;height:90px;margin:.5rem 0 .2rem'});
+  bins.forEach(function(c){bars.appendChild(h('div',{style:'flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.6rem;color:var(--mu)'},[h('span',{text:c?String(c):''}),h('div',{style:'width:100%;border-radius:3px 3px 0 0;background:var(--a);opacity:.85;height:'+Math.max(c?3:0,Math.round(c/mx*70))+'px'})]))});
+  var ax=h('div',{style:'display:flex;justify-content:space-between;font-size:.62rem;color:var(--mu)'},[h('span',{text:fmt(lo,true)}),h('span',{text:fmt(hi,true)+'+'})]);
+  return h('div',{},[bars,ax])}
+function insGoal(list,redo){
+  var G=ST.goalT||0,wrap=h('div',{});
+  var inp=h('input',{type:'text',inputmode:'decimal',autocomplete:'off',placeholder:'target time, e.g. 15.00',value:G?fmt(G):''});
+  var set=h('button',{cls:'chip fill',text:G?'CHANGE':'SET GOAL',onclick:function(){
+    var t=inp.value.trim();if(!t){ST.goalT=0;persist();redo();return}
+    var v=parseTime(t);if(v===null){toast('Enter a time like 15.00');return}ST.goalT=v;persist();redo()}});
+  wrap.appendChild(h('div',{cls:'f'},[h('label',{text:'SUB-X GOAL (SOLVES FASTER THAN)'}),inp]));
+  wrap.appendChild(h('div',{cls:'segs',style:'margin:.3rem 0'},[set]));
+  if(G&&list.length){
+    var under=0,run=0,best=0,i,v;
+    for(i=0;i<list.length;i++){v=eff(list[i]);if(v<G){under++;run++;if(run>best)best=run}else run=0}
+    var last=list.slice(-12),lu=0;last.forEach(function(s){if(eff(s)<G)lu++});
+    wrap.appendChild(insKv('Sub-'+fmt(G,true)+' solves',under+' of '+list.length+' ('+Math.round(under/list.length*100)+'%)'));
+    wrap.appendChild(insKv('Last '+last.length+' solves',lu+' under the goal'));
+    wrap.appendChild(insKv('Streak under the goal now',String(run)));
+    wrap.appendChild(insKv('Best streak under the goal',String(best)))}
+  else wrap.appendChild(setNote(G?'No solves in this session yet.':'Set a target time to see how many of your solves beat it. Clear the box and tap SET GOAL to remove it.'));
+  return wrap}
+function insMore(list){
+  var n=list.length,e=effArr(list),box=h('div',{}),i,ok=insOk(list);
+  var c3=null,b3=null,m;
+  for(i=2;i<n;i++){m=(e[i]+e[i-1]+e[i-2])/3;if(i===n-1)c3=m;if(m!==Infinity&&(b3===null||m<b3))b3=m}
+  var c25=n>=25?aoRun(e,n-1,25):null,b25=n>=25?bestFast(e,25):null;
+  box.appendChild(insKv('Mo3 (now / best)',q2(c3)+'  /  '+q2(b3)));
+  box.appendChild(insKv('Ao25 (now / best)',q2(c25)+'  /  '+q2(b25)));
+  if(ok.length>1){var sum=0,sq=0;ok.forEach(function(v){sum+=v});var mean=sum/ok.length;ok.forEach(function(v){sq+=(v-mean)*(v-mean)});var sd=Math.sqrt(sq/ok.length);
+    box.appendChild(insKv('Consistency (std. deviation)','±'+fmt(sd,true)));
+    box.appendChild(insKv('Total solving time',insDur(sum)))}
+  var dnf=0,p2=0;list.forEach(function(s){if(s.p===2)dnf++;else if(s.p===1)p2++});
+  box.appendChild(insKv('Solves / +2 / DNF',n+' / '+p2+' / '+dnf));
+  if(n>1){var t0=list[0].ts,t1=list[n-1].ts;if(t0&&t1&&t1>t0)box.appendChild(insKv('First to last solve',insDur(t1-t0)))}
+  return box}
+function q2(v){return v===null||v===undefined?'--':fmt(v)}
+function insCsv(){
+  var l=S().solves,rows=['No,Time,Penalty,Result,Scramble,Date,Note'];
+  function c(t){t=String(t==null?'':t);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}
+  l.forEach(function(s,i){rows.push([i+1,(s.t/1000).toFixed(3),s.p===2?'DNF':s.p===1?'+2':'OK',s.p===2?'DNF':(eff(s)/1000).toFixed(3),c(s.sc),s.ts?new Date(s.ts).toISOString():'',c(s.note)].join(','))});
+  return rows.join('\n')}
+function insSummary(){
+  var l=S().solves,st=stats(l),ses=S();
+  return ['TCA TIMER · '+puzName(ses.puzzle)+' · '+ses.name,l.length+' solves','Best: '+q2(st.best),'Mean: '+q2(st.mean),'Median: '+q2(st.median),
+    'Ao5: '+q2(st.ao5)+' (best '+q2(st.b5)+')','Ao12: '+q2(st.ao12)+' (best '+q2(st.b12)+')','Ao100: '+q2(st.ao100)+' (best '+q2(st.b100)+')'].join('\n')}
+function insightsSheet(){
+  var l=S().solves;
+  var nodes=[gp('PROGRESS GRAPH')];
+  var g=insGraph(l);nodes.push(g||setNote('Do at least 2 solves to see the graph.'));
+  if(g)nodes.push(setNote('Dots are your solves, the gold line is ao5 and the blue line is ao12. Slow outliers are drawn at the top edge in red.'));
+  nodes.push(gp('TIME DISTRIBUTION'));var hi=insHist(l);nodes.push(hi||setNote('Do at least 5 solves to see how your times are spread out.'));
+  nodes.push(gp('GOAL TRACKER'));nodes.push(insGoal(l,insightsSheet));
+  nodes.push(gp('MORE NUMBERS'));nodes.push(l.length?insMore(l):setNote('No solves in this session yet.'));
+  openSheet('SESSION INSIGHTS · '+puzName(S().puzzle),nodes,[h('button',{cls:'chip',text:'CLOSE',onclick:closeSheet}),
+    h('button',{cls:'chip',text:'COPY CSV',onclick:function(){if(!l.length){toast('No solves yet');return}copy(insCsv());toast('Session copied as CSV')}}),
+    h('button',{cls:'chip fill',text:'COPY SUMMARY',onclick:function(){if(!l.length){toast('No solves yet');return}copy(insSummary());toast('Summary copied')}})])}
+function camSheet(){
+  var n=DB.cam.solves.length;
+  openSheet('CAMERA TIMES',[h('div',{cls:'f',text:'The camera has its own timer and its own times ('+n+' solve'+(n===1?'':'s')+'). They are not mixed with the normal timer, the leaderboard or your achievements.'})],[h('button',{cls:'chip',text:'CLOSE',onclick:closeSheet}),h('button',{cls:'chip red',text:'CLEAR CAMERA TIMES',onclick:function(){confirmSheet('Clear all '+n+' camera times? The normal timer is not touched.',function(){DB.cam.solves=[];persist();cur.lastId=null;cur.prev=[];idleView();renderAll()})}})])}
 function sessionSheet(){
+  if(isCam()){camSheet();return}
   var nodes=DB.sessions.map(function(s){
     return h('div',{cls:'opt'},[h('button',{cls:'chip'+(s.id===DB.cur?' on':''),style:'max-width:none;flex:1;text-align:left',text:s.name+'  ·  '+puzName(s.puzzle)+'  ·  '+s.solves.length,onclick:function(){closeSheet();switchSession(s.id)}}),
       h('button',{cls:'chip',text:'✎',onclick:function(){renameSheet(s)}})])});
-  openSheet('SESSIONS',nodes,[h('button',{cls:'chip',text:'CLOSE',onclick:closeSheet}),h('button',{cls:'chip fill',text:'+ NEW',onclick:function(){var n=mkSession('Session '+(DB.sessions.length+1),S().puzzle);DB.sessions.push(n);persist();closeSheet();switchSession(n.id)}})])}
+  openSheet('SESSIONS',nodes,[h('button',{cls:'chip',text:'CLOSE',onclick:closeSheet}),h('button',{cls:'chip',text:'INSIGHTS',onclick:insightsSheet}),h('button',{cls:'chip fill',text:'+ NEW',onclick:function(){var n=mkSession('Session '+(DB.sessions.length+1),S().puzzle);DB.sessions.push(n);persist();closeSheet();switchSession(n.id)}})])}
 function renameSheet(s){
   var inp=h('input',{type:'text',maxlength:'24',value:s.name,autocomplete:'off'});
   var del=h('button',{cls:'chip red',text:'DELETE'});
@@ -1617,7 +1955,7 @@ function renameSheet(s){
     if(del.getAttribute('data-arm')){DB.sessions=DB.sessions.filter(function(x){return x.id!==s.id});if(DB.cur===s.id)DB.cur=DB.sessions[0].id;persist();closeSheet();switchSession(DB.cur)}
     else{del.setAttribute('data-arm','1');del.textContent='TAP AGAIN';setTimeout(function(){del.removeAttribute('data-arm');del.textContent='DELETE'},2500)}};
   openSheet('RENAME SESSION',[h('div',{cls:'f'},[h('label',{text:'NAME'}),inp])],[del,h('button',{cls:'chip',text:'CANCEL',onclick:closeSheet}),h('button',{cls:'chip fill',text:'SAVE',onclick:function(){s.name=inp.value.trim().slice(0,24)||s.name;persist();closeSheet();renderAll()}})])}
-function switchSession(id){DB.cur=id;persist();cur.lastId=null;cur.prev=[];shown=150;newScramble(false);idleView();renderAll()}
+function switchSession(id){DB.cur=id;try{DB.lastSes=DB.lastSes||{};DB.lastSes[S().puzzle]=id}catch(e){}persist();cur.lastId=null;cur.prev=[];shown=150;newScramble(false);idleView();renderAll()}
 function toggle(label,sub,key,after){
   var sw=h('div',{cls:'sw'+(ST[key]?' on':'')});
   var r=h('div',{cls:'opt',onclick:function(){ST[key]=!ST[key];sw.classList.toggle('on',ST[key]);persist();if(after)after()}},[h('div',{cls:'sp'},[document.createTextNode(label),sub?h('small',{text:sub}):null]),sw]);return r}
@@ -1671,6 +2009,7 @@ var SETP={
   b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip fill',text:'LEARN A BUTTON',onclick:learnSheet}),h('button',{cls:'chip',text:'TEST THE DEVICE',onclick:devSheet})]));
   b.appendChild(gp('INSPECTION'));
   b.appendChild(toggle('Inspection (15 s, WCA)','Tap to start the 15 s countdown, then hold and release. 8 s and 12 s cues. Start after 15 s = +2, after 17 s = DNF.','insp',function(){renderChips();idleView()}));
+  b.appendChild(toggle('Camera inspection (15 s)','The camera has its own inspection switch (also the INSP button in CAMERA mode). It does not change the normal timer.','cinsp',function(){renderChips();idleView()}));
   b.appendChild(gp('STARTING'));
   b.appendChild(segRow('HOLD TIME BEFORE READY','hold',[[0,'NONE'],[300,'0.3 s'],[550,'0.55 s']]));
   b.appendChild(segRow('ADD SOLVES BY','input',[['timer','TIMER'],['type','TYPING']],function(){idleView()}));
@@ -1708,11 +2047,17 @@ var SETP={
   b.appendChild(setNote('3D CUBE: a real cube showing the scramble. Drag it with your finger to turn it, double-tap to reset the view. NORMAL: the flat picture. Works for 2x2 to 7x7.'));
   b.appendChild(gp('PYRAMINX'));
   b.appendChild(toggle('Pyraminx tips (small letters)','WCA Pyraminx scrambles end with small u l r b (and their primes). They turn only the tip. Turn off to leave them out.','pyraTips',function(){if(S().puzzle==='pyra')newScramble(false)}));
+  b.appendChild(gp('MIRROR CUBE'));
+  b.appendChild(toggle('Gold mirror cube','The Mirror Cube picture is silver. Turn this on for the gold one.','mirGold',function(){drawPreview()}));
+  b.appendChild(setNote('MIRROR CUBE: a 3x3 with pieces of different sizes. The picture shows the scrambled shape: tall and short blocks in 3D, or wide, narrow, tall and short tiles in the NORMAL picture.'));
   b.appendChild(gp('YOUR OWN SCRAMBLE'));
   b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip fill',text:'TYPE OR PASTE A SCRAMBLE',onclick:ownScrSheet})]));
   b.appendChild(gp('NEW SCRAMBLE'));
   b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip',text:'NEW SCRAMBLE',onclick:function(){newScramble(true);toast('New scramble')}}),h('button',{cls:'chip',text:'CHANGE PUZZLE',onclick:function(){$('bPuz').onclick()}})]))},
  stats:function(b){
+  b.appendChild(gp('SESSION INSIGHTS'));
+  b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip fill',text:'GRAPH, GOAL AND MORE',onclick:insightsSheet})]));
+  b.appendChild(setNote('Progress graph, time distribution, a sub-X goal tracker, Mo3, Ao25, consistency, and COPY as CSV or as a summary.'));
   b.appendChild(gp('AVERAGES'));
   b.appendChild(segRow('SOLVES TRIMMED FROM EACH SIDE','trim',[[5,'5%  (WCA)'],[10,'10%'],[20,'20%']],function(){renderAll();idleView()}));
   b.appendChild(setNote('5% is the official rule: ao5 drops the best and worst, ao12 too, ao100 drops 5 of each.'));
@@ -1739,7 +2084,8 @@ var SETP={
   function links(a){var r=h('div',{cls:'segs',style:'margin:.4rem 0;flex-wrap:wrap'});a.forEach(function(x){r.appendChild(h('button',{cls:'chip'+(x[2]?'':' fill'),text:x[0],onclick:function(){if(x[2])toast(x[0]+': coming soon');else openLink(x[1])}}))});return r}
   var i;
   b.appendChild(h('div',{style:'text-align:center;padding:.4rem 0 .2rem'},[h('img',{src:'logo.png',alt:'',style:'width:4.2rem;height:4.2rem;object-fit:cover;border-radius:50%'}),h('div',{text:AB.app.name,style:'font-weight:900;letter-spacing:.14em;font-size:1.05rem;margin-top:.3rem'}),h('div',{text:'The Cubers Academy · v'+AB.app.version,style:'color:var(--mu);font-size:.72rem;margin-top:.15rem'})]));
-  b.appendChild(gp('DEVELOPER'));
+  if(window.CubeNative&&window.CubeNative.updCheck){b.appendChild(gp('SOFTWARE UPDATE'));b.appendChild(kv('INSTALLED',AB.app.version+' (build '+AB.app.build+')'));b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip fill',text:'CHECK FOR UPDATES',onclick:function(){updCheck(true)}})]))}
+  b.appendChild(gp('RATE THIS APP'));b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[h('button',{cls:'chip fill',text:'\u2B50 RATE THIS APP',onclick:function(){closeSheet();if(TCA.openRate)TCA.openRate(true)}})]));b.appendChild(gp('DEVELOPER'));
   AB.dev.forEach(function(x){b.appendChild(kv(x[0],x[1]))});
   b.appendChild(gp('ABOUT THE DEVELOPER'));
   b.appendChild(para(AB.bio));
@@ -1790,7 +2136,7 @@ var SETP={
   b.appendChild(h('div',{cls:'segs',style:'margin:.4rem 0'},[
     h('button',{cls:'chip',text:'RESET ACHIEVEMENTS',onclick:resetAch}),
     h('button',{cls:'chip',text:'RESET SETTINGS',onclick:function(){confirmSheet('Put every setting back to its default? Solves and profile stay.',function(){var k;for(k in DEF)ST[k]=DEF[k];persist();applySettings();bgApply();layout();renderAll();idleView();toast('Settings reset')})}}),
-    h('button',{cls:'chip red',text:'ERASE ALL',onclick:function(){confirmSheet('Erase every session and every solve?',function(){DB.sessions=[mkSession('Session 1','333')];DB.cur=DB.sessions[0].id;persist();cur.lastId=null;newScramble(false);idleView();renderAll()})}})]))}};
+    h('button',{cls:'chip red',text:'ERASE ALL',onclick:function(){confirmSheet('Erase every session and every solve?',function(){DB.sessions=[mkSession('Session 1','333')];DB.cur=DB.sessions[0].id;DB.cam.solves=[];persist();cur.lastId=null;newScramble(false);idleView();renderAll()})}})]))}};
 function rulesNode(){
   var W=h('div',{cls:'rlW'});
   function sec(ic,t,body,open){return '<details'+(open?' open':'')+'><summary><span>'+ic+'</span>'+t+'</summary><div class="rb">'+body+'</div></details>'}
@@ -1838,15 +2184,15 @@ function guideNode(){
   function st(locked){return '<span class="gst '+(locked?'lock':'open')+'">'+(locked?'\uD83D\uDD12 LOCKED':'\u2705 OPEN')+'</span>'}
   function sec(ic,t,body,open,extra){return '<details'+(open?' open':'')+'><summary><span>'+ic+'</span>'+t+(extra||'')+'</summary><div class="rb">'+body+'</div></details>'}
   function clue(t){return '<div class="gcl"><b>\uD83D\uDD0D CLUE</b>'+t+'</div>'}
-  var cl=false,al=false;try{cl=!!CAM_LOCKED;al=!!AI_LOCKED}catch(e){}
+  var cl=false,al=false,dl=false;try{cl=!!CAM_LOCKED;al=!!AI_LOCKED;dl=!!DUEL_LOCKED}catch(e){}
   W.innerHTML=
    '<div class="gtop"><b>TCA TIMER</b><span>The Cubers Academy cube timer. One app for timing, learning, racing and competing. Tap a section to open it.</span></div>'+
    sec('\u2B50','WHAT IS THIS APP?',
     '<p>TCA TIMER is the timer of <b>The Cubers Academy</b>. It times your solves, makes the scrambles, keeps your stats, teaches you how to solve, and lets you compete with friends and the whole community.</p>'+
     '<ul><li>The timer works <b>fully offline</b>. The community needs internet.</li><li>Your solves live <b>on your phone</b>. Export a backup often (SETTINGS &gt; DATA).</li><li>It runs as an Android app and as a web app on any device.</li></ul>',true)+
    sec('\u23F1\uFE0F','THE TIMER',
-    '<ul><li><b>Puzzles:</b> 2x2 to 7x7, Pyraminx, Megaminx and Skewb, with proper WCA scrambles.</li>'+
-    '<li><b>Scramble picture:</b> a 3D cube you can drag and turn, or switch to the flat picture. Skewb has a 3D picture too. You can type your own scramble.</li>'+
+    '<ul><li><b>Puzzles:</b> 2x2 to 7x7, Pyraminx, Megaminx, Skewb and the GAN Mirror Cube, with proper scrambles.</li>'+
+    '<li><b>Scramble picture:</b> a 3D cube you can drag and turn, or switch to the flat picture. Skewb and the Mirror Cube have a 3D picture too. You can type your own scramble.</li>'+
     '<li><b>Inspection:</b> 15 seconds with cues at 8 and 12 seconds, then +2 and DNF like a real competition.</li>'+
     '<li><b>Start:</b> hold until it turns green, then release. Choose live time, seconds only or hidden, and 0.01 or 0.001.</li>'+
     '<li><b>Sessions and history:</b> keep many sessions, and edit, +2, DNF or delete any solve. You can also add a time by hand.</li>'+
@@ -1873,8 +2219,18 @@ function guideNode(){
     '<ul><li>SETTINGS &gt; DATA &gt; <b>EXPORT EVERYTHING</b> saves one file with all your solves and settings.</li><li><b>IMPORT</b> brings it back, and it also reads csTimer exports.</li><li>Do it every week. If you lose the phone, the file saves your solves.</li></ul>')+
    sec('\uD83D\uDCF1','WHICH DEVICES?',
     '<ul><li><b>Android app:</b> everything, including camera recording and Stackmat / GAN Bluetooth timers.</li><li><b>Web:</b> iPhone, iPad, Mac, Windows, Linux and Chromebook. Install it from the browser (Add to Home Screen) and it works offline.</li></ul>')+
+   sec('\u2694\uFE0F','1V1 DUEL: RACE A FRIEND LIVE'+st(dl),
+    (dl?'<p>1V1 Duel is <b>locked</b> on this account right now. When the padlock on the 1V1 DUEL button disappears, it is open.</p>':'')+'<p>Tap <b>1V1 DUEL</b> at the top (beside AI BATTLE). It needs <b>internet</b> and a signed-in account. Only <b>2 players</b>.</p>'+
+    '<ul><li><b>Invite:</b> pick a friend from the list (green dot = online) and tap DUEL. Your friend gets a pop-up with ACCEPT or DECLINE. When they accept, both phones open the duel screen.</li>'+
+    '<li><b>Connected?</b> The top of the duel shows if your friend is connected. If they drop out, choose WAIT or MARK DNF for that solve, or LEAVE. You can come back with REJOIN in the 1V1 DUEL lobby.</li>'+
+    '<li><b>Cameras:</b> your camera and your friend\'s camera are side by side. Use MIC, FLIP (front / back camera) and QUALITY (LOW is the default and the smoothest). LEAVE ends the duel for you.</li>'+
+    '<li><b>Scramble:</b> both of you get the same scramble and picture (3D or flat, like your setting). PUZZLE changes the puzzle for both (2x2 to 7x7, Pyraminx, Megaminx, Skewb, Mirror Cube). When BOTH timers have stopped, the next scramble comes by itself.</li>'+
+    '<li><b>Your timer:</b> under your camera. It works like the main timer: optional inspection, hold until green, release to start, tap to stop. Your recent solves, AO5, AO12, BEST, TOTAL and MEAN are under it, and your friend sees them too. Use +2 and DNF on your own solves.</li>'+
+    '<li><b>History:</b> tap HISTORY to see every round with both times, who won and the scramble picture. Tap a round to open it. The score shows the rounds won by each player. Old duels stay in PAST DUELS on this phone.</li>'+
+    '<li><b>REC:</b> records your WHOLE SCREEN with sound on your own phone and saves a video in Movies/TCA Timer. A red REC light shows while it records. Android asks you to allow screen recording.</li>'+
+    '<li><b>Practice only:</b> duel times never go to the leaderboard, quests or achievements.</li></ul>')+
    sec('\uD83D\uDEA7','UNDER CONSTRUCTION: CLUES',
-    '<p>Two big features are still being built. Here are clues about what they will do.</p>'+
+    '<p>Some features are still being built. Here are clues about what they will do.</p>'+
     '<div class="gh">\uD83C\uDFA5 CAMERA '+st(cl)+'</div>'+
     clue('The normal timer, but over a <b>live camera picture</b>. The timer sits at the top so the middle of the screen stays free.')+
     clue('<b>REC</b> saves a video with sound. With VIDEO TIMER ON the timer, scramble, scramble picture and your last solves with ao5 are burned into the video.')+
@@ -1884,9 +2240,16 @@ function guideNode(){
     clue('The AI uses <b>CFOP, ROUX or ZB</b>. Pick SUB 3 to SUB 20: every solve it gets a new random time inside that band.')+
     clue('Stackmat-style timers with red and green pads, a WIN / LOSS record, AO5 and AO12, and a history of every race.')+
     clue('WATCH AI mode: replay the AI solve move by move. Real Stackmat or GAN timers can race the AI too.')+
+    '<div class="gh">\uD83E\uDDE9 CUBE SOLVER '+st(false)+'</div>'+
+    clue('Tap <b>SOLVER</b> at the top. Pick 3x3 or 2x2, choose a colour and tap the stickers to copy your own puzzle. The app checks the colours and tells you if one is wrong.')+
+    clue('The offline AI solves it <b>slowly, one move at a time</b>: a big move, the face lights up, and AUTO turns the steps by itself (SLOW, NORMAL or FAST). BACK and NEXT let you go at your own speed.')+
+    clue('The 3x3 uses CFOP (cross, F2L, OLL, PLL). Lost your place? Tap EDIT COLOURS to fix the colours of the current step and solve again.')+
+    '<div class="gh">\u2694\uFE0F 1V1 DUEL '+st(dl)+'</div>'+
+    clue('Tap <b>1V1 DUEL</b> at the top. Invite a friend, they tap ACCEPT, and you both see each other live with the <b>same scramble</b>.')+
+    clue('Each player has a timer, recent solves, ao5 and ao12 under their camera. A history shows every round and who won.')+
     '<div class="gh">\uD83D\uDD0E MORE HINTS</div>'+
     clue('AI Battle is <b>practice only</b>. Its times never go on the leaderboard, so nobody can cheat their rank with it.')+
-    clue('The camera and AI Battle buttons show a padlock while they are locked. When the padlock disappears, they are open.')+
+    clue('The camera, AI Battle and 1V1 Duel buttons show a padlock while they are locked. When the padlock disappears, they are open.')+
     '<div class="rn">Open the locked buttons at the top of the timer to see a different clue each time.</div>');
   return W}
 SETP.guide=function(b){b.appendChild(h('div',{cls:'setNote',text:'Everything this app can do, in one place.'}));b.appendChild(guideNode())};
@@ -1933,7 +2296,7 @@ function exportSheet2(txt,info){
     h('div',{cls:'f'},[h('label',{text:'SAVE THE BACKUP'}),h('div',{cls:'segs'},[save,h('button',{cls:'chip',text:'COPY',onclick:function(){copy(txt)}})])]),
     h('div',{cls:'f'},[h('label',{text:'THE BACKUP TEXT (keep it somewhere safe)'}),ta])],[h('button',{cls:'chip',text:'BACK',onclick:function(){settingsSheet('data')}}),h('button',{cls:'chip fill',text:'DONE',onclick:closeSheet})])}
 var impTa=null,impMode='merge';
-function csPuz(t){t=String(t);return /^222/.test(t)?'222':/^444/.test(t)?'444':/^555/.test(t)?'555':/^666/.test(t)?'666':/^777/.test(t)?'777':/^pyr/.test(t)?'pyra':/^skb/.test(t)?'skewb':/^(mgm|mega)/.test(t)?'mega':'333'}
+function csPuz(t){t=String(t);return /^222/.test(t)?'222':/^444/.test(t)?'444':/^555/.test(t)?'555':/^666/.test(t)?'666':/^777/.test(t)?'777':/^pyr/.test(t)?'pyra':/^skb/.test(t)?'skewb':/^mir/.test(t)?'mirror':/^(mgm|mega)/.test(t)?'mega':'333'}
 /* csTimer export: session1..N = [[[penalty ms, time ms], scramble, comment, unix seconds], ...] and properties.sessionData */
 function fromCs(o){
   var props={},sd={},out=[];
@@ -2012,12 +2375,20 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('keyup',function(e){if(dev.mon&&dev.mon.isConnected)devLog('key '+(e.code||e.key)+' up');if(isBtn(e)&&!typingIn(e)&&!sheetWrap.classList.contains('on')){e.preventDefault();release()}});
 $('scNew').onclick=function(){newScramble(true)};
 $('scPrev').onclick=function(){if(cur.prev.length){cur.scr=cur.prev.pop();renderScramble()}else toast('No earlier scramble')};
-$('bPuz').onclick=function(){pickerSheet('PUZZLE',PUZ,S().puzzle,function(k){S().puzzle=k;persist();cur.prev=[];newScramble(false);renderAll()})};
+$('bPuz').onclick=function(){pickerSheet('PUZZLE',PUZ,S().puzzle,function(k){
+  if(isCam()){S().puzzle=k;persist();cur.prev=[];newScramble(false);renderAll();return}
+  if(k===S().puzzle)return;
+  /* v2.16.0: every puzzle has its OWN session, so 2x2 does not mix with the 3x3 solves */
+  var t=null,i;DB.lastSes=DB.lastSes||{};DB.lastSes[S().puzzle]=DB.cur;
+  for(i=0;i<DB.sessions.length;i++)if(DB.sessions[i].id===DB.lastSes[k]&&DB.sessions[i].puzzle===k)t=DB.sessions[i];
+  if(!t)for(i=0;i<DB.sessions.length;i++)if(DB.sessions[i].puzzle===k){t=DB.sessions[i];break}
+  if(!t){t=mkSession(puzName(k),k);DB.sessions.push(t)}
+  switchSession(t.id)})};
 $('bSes').onclick=sessionSheet;
 $('bSet').onclick=settingsSheet;
 $('nSet').onclick=settingsSheet;$('nSes').onclick=sessionSheet;$('nPuz').onclick=function(){$('bPuz').onclick()};
 $('nIns').onclick=function(){$('bInsp').onclick()};$('nPrev').onclick=function(){$('scPrev').onclick()};$('nNew').onclick=function(){newScramble(true)};$('nAdd').onclick=function(){editSolve(null)};$('nOwn').onclick=ownScrSheet;
-$('bInsp').onclick=function(){ST.insp=!ST.insp;persist();renderChips();idleView();toast(ST.insp?'Inspection on (15 s)':'Inspection off')};
+$('bInsp').onclick=function(){if(isCam())ST.cinsp=!ST.cinsp;else ST.insp=!ST.insp;persist();renderChips();idleView();toast((isCam()?'Camera inspection ':'Inspection ')+(INSP()?'on (15 s)':'off'))};
 Array.prototype.forEach.call(document.querySelectorAll('#nav button[data-v]'),function(b){b.onclick=function(){setView(b.getAttribute('data-v'))}});
 
 /* ====================================================================== layout: the window can be any size */
@@ -2043,9 +2414,9 @@ var bg={cv:$('bg'),x:null,w:0,h:0,dpr:1,mode:'cubes',paused:false,raf:0,last:0,e
 var CUBE_COLS=['#f4f4f4','#e8283a','#1ed760','#ffd500','#ff7a1a','#1f6fff'];   /* colours of the new-best burst */
 function bgInit(){
   var w=bg.w,hh=bg.h,m=Math.min(w,hh),i;
-  bg.cubes=[];var hero=mkCube(m*0.05,0,0.1,-0.4,0.55,0.18,14,true);hero.rx=-0.55;hero.ry=0.6;bg.cubes.push(hero);
+  bg.cubes=[];var hero=mkCube(m*0.032,0,0.1,-1.1,0.5,0.18,14,true);hero.rx=-0.55;hero.ry=0.6;bg.cubes.push(hero);
   for(i=0;i<5;i++){var an=i/5*6.28+0.5,rad=0.62+Math.random()*0.35;
-    bg.cubes.push(mkCube(m*(0.022+Math.random()*0.02),Math.cos(an)*rad*w/m*0.8,Math.sin(an)*rad*hh/m*0.7,-0.6-Math.random()*1.2,0.55,0.9,7,false))}
+    bg.cubes.push(mkCube(m*(0.014+Math.random()*0.012),Math.cos(an)*rad*w/m*0.8,Math.sin(an)*rad*hh/m*0.7,-1.2-Math.random()*1.4,0.45,0.9,7,false))}
   bg.stars=[];for(var si=0;si<(ST.motion==='saver'?70:130);si++)bg.stars.push({x:Math.random(),y:Math.random(),z:Math.random(),ph:Math.random()*6.3});
   bg.parts=[];for(i=0;i<70;i++)bg.parts.push({x:Math.random(),y:Math.random(),z:Math.random(),v:0.01+Math.random()*0.04});
   bg.drops=[];var fs=Math.max(12,Math.floor(m/22)),cols=Math.ceil(w/fs);for(i=0;i<cols;i++)bg.drops.push({y:Math.random()*-40,v:0.4+Math.random()*0.9});bg.fs=fs}
@@ -2207,6 +2578,10 @@ document.addEventListener('visibilitychange',function(){window.cubeSetPaused(doc
 
 /* module API: things defined later */
 TCA.openSheet=openSheet;TCA.closeSheet=closeSheet;TCA.confirmSheet=confirmSheet;TCA.renderSide=renderSide;TCA.view=view;TCA.setView=setView;TCA.buzz=buzz;TCA.beep=beep;TCA.bgBurst=bgBurst;TCA.eff=eff;TCA.fmt=fmt;TCA.profData=profData;TCA.checkAch=checkAch;TCA.accent=ACC;TCA.pyraState=pyraState;TCA.cubeFaces=cubeFaces;TCA.cubeState=cubeState;TCA.skinRgb=skinRgb;TCA.BODIES=function(){return BODIES};TCA.SCHEMES=function(){return SCHEMES};TCA.ACH=ACH;TCA.profPts=profPts;TCA.settings=settingsSheet;
+/* v2.19 1V1 DUEL helpers */
+TCA.aoOf=aoOf;TCA.makeScramble=makeScramble;TCA.puzzles=PUZ;TCA.puzName=puzName;
+TCA.scrambleSeed=function(puz,seed){var o=RNG,f=DUELFORCE;RNG=mulberry32(xmur3(String(seed)));DUELFORCE=true;try{return makeScramble(puz)}finally{RNG=o;DUELFORCE=f}};
+TCA.duelPic=function(sc,puz){try{return solvePic(sc,puz)}catch(e){return null}};
 /* ====================================================================== start */
 window.CubeLib={nxnScramble:nxnScramble,cubeFaces:cubeFaces,cubeState:cubeState,aoOf:aoOf,aoAt:aoAt,stats:stats,parseTime:parseTime,fmt:fmt,makeScramble:makeScramble,eff:eff,DB:function(){return DB},ST:ST};
 
@@ -2222,7 +2597,12 @@ function recUI(on){
   recOn=on;clearInterval(recTick);var b=$('cRec');b.classList.toggle('on',on);
   if(on){recT0=Date.now();var f=function(){var t=Math.floor((Date.now()-recT0)/1000);b.textContent='\u25A0 STOP '+Math.floor(t/60)+':'+('0'+t%60).slice(-2)};f();recTick=setInterval(f,500)}
   else b.textContent='\u25CF REC'}
-var CAM_LOCKED=true;   /* true in the build where CAMERA is locked: UNDER CONSTRUCTION */
+/* v2.15.9 STICKY LOCKS: the lock state is decided ONCE (first run of a build that has no saved value) and then remembered on the phone.
+   Later updates, locked or unlocked, never change it. Only tcaSetLock('cam'|'ai', true|false) can change it. */
+function lockSticky(k,def){var K='tca_lock_v1',o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){o={}}
+  if(typeof o[k]!=='boolean'){o[k]=!!def;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}return !!def}return o[k]}
+window.tcaSetLock=function(k,v){var K='tca_lock_v1',o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}o[k]=!!v;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}return o};
+var CAM_LOCKED=lockSticky('cam',true);   /* true in the build where CAMERA is locked: UNDER CONSTRUCTION */
 function lockSheet(title,what,soon,clues){var cl=clues&&clues.length?clues[Math.floor(Math.random()*clues.length)]:'';
   var box=h('div',{cls:'lkBox'});
   box.innerHTML='<div class="lkTape"></div><div class="lkStage"><svg class="lkGear g1" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.2" stroke-width="3.6" stroke-dasharray="3.2 3.2"/><circle cx="12" cy="12" r="6.6" stroke-width="2.2"/><circle cx="12" cy="12" r="2.4" stroke-width="2"/></svg><svg class="lkLock" viewBox="0 0 100 120"><defs><linearGradient id="lkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d9962b"/></linearGradient><linearGradient id="lks" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f5ff"/><stop offset="1" stop-color="#8c9bc4"/></linearGradient></defs><g class="lkSh"><path d="M28 58V38a22 22 0 0 1 44 0v20" fill="none" stroke="url(#lks)" stroke-width="10" stroke-linecap="round"/></g><rect x="14" y="54" width="72" height="58" rx="12" fill="url(#lkg)" stroke="#8a5a12" stroke-width="2"/><rect x="20" y="60" width="60" height="9" rx="4.5" fill="rgba(255,255,255,.38)"/><g class="lkKey"><circle cx="50" cy="82" r="8" fill="#3a2506"/><rect x="46.5" y="86" width="7" height="16" rx="3" fill="#3a2506"/></g></svg><svg class="lkGear g2" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.2" stroke-width="3.6" stroke-dasharray="3.2 3.2"/><circle cx="12" cy="12" r="6.6" stroke-width="2.2"/><circle cx="12" cy="12" r="2.4" stroke-width="2"/></svg><i class="lkSp a"></i><i class="lkSp b"></i><i class="lkSp c"></i></div>'+
@@ -2242,6 +2622,7 @@ function setMode(m){
   if(!cam)recUI(false);
   try{if(n&&n.camMode)n.camMode(cam,!!ST.cfront,!!ST.cmic,!!ST.cburn)}catch(e){}
   if(window.cubeSetPaused)window.cubeSetPaused(cam||document.hidden);
+  if(cur.state==='idle'){cur.lastId=null;cur.prev=[];shown=150;newScramble(false);idleView()}
   camLabels();layout();renderAll();vidT();vidD()}
 /* the app tells the page what the camera is doing */
 window.tcaCam=function(st){
@@ -2256,15 +2637,39 @@ $('mNorm').onclick=function(){setMode('norm')};
 if(CAM_LOCKED){$('mCam').textContent='\uD83D\uDD12 CAMERA';$('mCam').classList.add('locked')}
 $('mCam').onclick=function(){setMode('cam')};
 /* ---- AI BATTLE: opens the offline AI practice screen (battle.js). Never saved to the leaderboard. ---- */
-var AI_LOCKED=true;   /* true in the build where AI BATTLE is locked: UNDER CONSTRUCTION */
+var AI_LOCKED=lockSticky('ai',true);   /* true in the build where AI BATTLE is locked: UNDER CONSTRUCTION */
 function aiLockSheet(){lockSheet('AI BATTLE','AI Battle is locked while we build it.','Race a 3D AI solver (CFOP, ROUX or ZB) and see who finishes first.',['Two cubes get the same scramble. One is yours, the other solves itself. Who is faster?','The AI is not a fixed time: pick SUB 3 up to SUB 20 and it gets a new random time inside that band every solve.','You can also just WATCH the AI and replay its solve move by move.','Hint: a real Stackmat or GAN timer can race the AI too. Practice only: AI times never go on the leaderboard.'])}
 if(AI_LOCKED){$('mAi').textContent='\uD83D\uDD12 AI BATTLE';$('mAi').classList.add('locked')}
 $('mAi').onclick=function(){if(AI_LOCKED){aiLockSheet();return}if(!window.TCA_BATTLE){toast('AI Battle did not load');return}if(isCam())setMode('norm');window.TCA_BATTLE.open()};
+/* ---- 1V1 DUEL (v2.19): live 1v1 with a friend, two cameras, same scramble (duel.js). Practice only: never on the leaderboard. ---- */
+var DUEL_LOCKED=lockSticky('duel',true);   /* true in the build where 1V1 DUEL is locked: UNDER CONSTRUCTION */
+function duelLockSheet(){lockSheet('1V1 DUEL','1V1 Duel is locked while we build it.','Race a friend live: two cameras, one scramble, and a history of every round.',['Invite a friend from your friends list. When they tap ACCEPT, both phones open the duel screen.','You see your own camera and your friend\'s camera next to each other, each with its own timer, recent solves and averages.','Both players get the same scramble. When both timers have stopped, the next scramble comes by itself.','Practice only: duel times never go on the leaderboard. It needs internet, and you can record your screen with sound.'])}
+if(DUEL_LOCKED){$('mDuel').textContent='\uD83D\uDD12 1V1 DUEL';$('mDuel').classList.add('locked')}
+TCA.duelLocked=function(){return !!DUEL_LOCKED};
+$('mDuel').onclick=function(){if(DUEL_LOCKED){duelLockSheet();return}if(!window.TCA_DUEL){toast('1V1 Duel did not load');return}if(isCam())setMode('norm');window.TCA_DUEL.open()};
+/* ---- CUBE SOLVER (v2.18): tap the colours of a 3x3 / 2x2, the offline AI solves it slowly, move by move (solver.js) ---- */
+$('mSolve').onclick=function(){if(!window.TCA_SOLVER){toast('Cube Solver did not load');return}if(isCam())setMode('norm');window.TCA_SOLVER.open()};
+/* v2.16.0: the admin can lock/unlock CAMERA and AI BATTLE for one account. The saved value is kept on the phone (sticky) */
+function lockUI(){try{var c=$('mCam'),a=$('mAi'),d=$('mDuel');if(c){c.textContent=CAM_LOCKED?'\uD83D\uDD12 CAMERA':'CAMERA';c.classList.toggle('locked',!!CAM_LOCKED)}if(a){a.textContent=AI_LOCKED?'\uD83D\uDD12 AI BATTLE':'AI BATTLE';a.classList.toggle('locked',!!AI_LOCKED)}if(d){d.textContent=DUEL_LOCKED?'\uD83D\uDD12 1V1 DUEL':'1V1 DUEL';d.classList.toggle('locked',!!DUEL_LOCKED)}if(DUEL_LOCKED&&window.TCA_DUEL&&window.TCA_DUEL.isOpen&&window.TCA_DUEL.isOpen())window.TCA_DUEL.close();if(CAM_LOCKED&&isCam())setMode('norm')}catch(e){}}
+function lkEnds(set){var K='tca_lockend_v1',o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){o={}}if(set){try{localStorage.setItem(K,JSON.stringify(set))}catch(e){}return set}return o}
+function lkSetVar(k,v){var cur=k==='cam'?CAM_LOCKED:k==='ai'?AI_LOCKED:DUEL_LOCKED;if(cur===v)return false;if(k==='cam')CAM_LOCKED=v;else if(k==='ai')AI_LOCKED=v;else DUEL_LOCKED=v;return true}
+/* v2.19: the admin can unlock for MINUTES, HOURS, DAYS or PERMANENT. locks.<k>=false plus locks.<k>End=time; when the time is over the feature locks again (also while offline). */
+function applyLocks(L){if(!L||typeof L!=='object')return;var ch=false,E=lkEnds(),now=Date.now();
+  ['cam','ai','duel'].forEach(function(k){var v=L[k];if(typeof v!=='boolean')return;var e=Number(L[k+'End'])||0;
+    if(v===false&&e>0){if(e<=now){v=true;e=0}}else e=0;
+    E[k]=e;window.tcaSetLock(k,v);if(lkSetVar(k,v))ch=true});
+  lkEnds(E);if(ch){lockUI();toast('App access updated by the admin')}}
+function lockTick(){var E=lkEnds(),now=Date.now(),ch=false,sv=false;
+  ['cam','ai','duel'].forEach(function(k){var e=E[k]||0;if(e>0&&e<=now){E[k]=0;sv=true;window.tcaSetLock(k,true);if(lkSetVar(k,true))ch=true}});
+  if(sv)lkEnds(E);if(ch){lockUI();toast('The unlocked time is over: locked again')}}
+setInterval(lockTick,15000);document.addEventListener('visibilitychange',lockTick);setTimeout(lockTick,1200);
+TCA.applyLocks=applyLocks;
+
 $('cRec').onclick=function(){var n=CN();if(!n||!n.camRec)return;if(!recOn){recUI(true);n.camRec(true)}else{n.camRec(false)}};
 $('cFlip').onclick=function(){if(recOn){toast('Stop recording first');return}ST.cfront=!ST.cfront;persist();camLabels();camApply()};
 $('cMic').onclick=function(){if(recOn){toast('Stop recording first');return}ST.cmic=!ST.cmic;persist();camLabels();camApply()};
 $('cBurn').onclick=function(){if(recOn){toast('Stop recording first');return}ST.cburn=!ST.cburn;persist();camLabels();camApply();toast(ST.cburn?'Timer will be in the saved video':'Saved video: plain camera')};
-window.tcaBack=function(){if(sheetWrap.classList.contains('on')){closeSheet();return 'y'}if(isCam()){setMode('norm');return 'y'}return 'n'};
+window.tcaBack=function(){if(UPD&&UPD.scr&&!UPD.go){updClose();return 'y'}if(sheetWrap.classList.contains('on')){closeSheet();return 'y'}if(isCam()){setMode('norm');return 'y'}return 'n'};
 /* ====================================================================== ONLINE: login / register (username + 6 digit code), admin panel */
 (function(){
 var CFG={apiKey:"AIzaSyCiMwv82XId989M0sebFxN81TA4e5qWZnE",authDomain:"login-system-8b43c.firebaseapp.com",projectId:"login-system-8b43c",storageBucket:"login-system-8b43c.firebasestorage.app",messagingSenderId:"507312392787",appId:"1:507312392787:web:0c596833413d28e92cd4a6"},FB=null,ME=null;
@@ -2285,10 +2690,10 @@ async function applyCfg(F){try{var d=await F.S.getDoc(F.S.doc(F.db,'config','mai
     if(ch){tlAdd('season','Leaderboard was reset by the admin');persist()}}
   if(c.annOn&&c.annText&&Number(c.annAt)>Number(localStorage.getItem('tca_ann')||0)){localStorage.setItem('tca_ann',String(c.annAt));toast('📢 '+String(c.annText).slice(0,120))}}catch(e){}}
 function annBox(C){if(!navigator.onLine)return;fb().then(function(F){return F.auth.authStateReady().then(function(){if(!F.auth.currentUser)return null;return F.S.getDoc(F.S.doc(F.db,'config','main'))})}).then(function(d){var c=d&&d.exists()?d.data():null;if(!c||!c.annOn||!c.annText||!C.isConnected)return;C.insertAdjacentHTML('afterbegin','<div class="cmBox" style="border-color:#ff5c7e"><b style="color:#ffb0c0;letter-spacing:.1em">📢 ANNOUNCEMENT</b><div style="margin-top:.4rem;white-space:pre-wrap">'+xs(c.annText)+'</div><small style="color:#9db8ff">'+xs(c.annBy||'')+' · '+new Date(Number(c.annAt)).toLocaleString()+'</small></div>')}).catch(function(){})}
-async function sync(F,user,name){var r0=await sync0(F,user,name);try{if(r0&&!r0.deleted&&!(r0.banUntil>Date.now())){var I=PROF.info||{};await F.S.updateDoc(F.S.doc(F.db,'profiles',user.uid),{info:{bio:String(I.bio||'').slice(0,80),place:String(I.place||'').slice(0,24),main:String(I.main||'').slice(0,8),method:String(I.method||'').slice(0,10),yr:String(I.yr||'').slice(0,4),wca:String(I.wca||'').slice(0,10)}})}}catch(e){}return r0}
+async function sync(F,user,name){var r0=await sync0(F,user,name);try{if(r0&&!r0.deleted&&!(r0.banUntil>Date.now()))await ratePush(F,user)}catch(e){}try{if(r0&&!r0.deleted&&!(r0.banUntil>Date.now())){var I=PROF.info||{};await F.S.updateDoc(F.S.doc(F.db,'profiles',user.uid),{info:{bio:String(I.bio||'').slice(0,80),place:String(I.place||'').slice(0,24),main:String(I.main||'').slice(0,8),method:String(I.method||'').slice(0,10),yr:String(I.yr||'').slice(0,4),wca:String(I.wca||'').slice(0,10)}})}}catch(e){}return r0}
 async function sync0(F,user,name){await applyCfg(F);var r=myRank(),ref=F.S.doc(F.db,'profiles',user.uid),s=await F.S.getDoc(ref),d={lastLogin:F.S.serverTimestamp(),pts:r.pts,rank:r.rank,thumb:await thumb(),lb:(ST.lbShow===false?{}:myLb().lb),n:myLb().n,ach:Object.keys(PROF.ach||{}),sn:curSeason(),wkh:tr().wkh.slice(-30),tl:tr().tl.slice(-60),sh:tr().sh,bd:Object.keys(tr().bd).length};
   if(!s.exists()){await F.S.setDoc(ref,Object.assign({username:name,lower:name.toLowerCase(),createdAt:F.S.serverTimestamp(),banUntil:0,deleted:false},d));if(ST.lbShow!==false)await writeBoard(F,user);else await lbSync(F,user,ref,{});return{banUntil:0}}
-  var o=s.data();if(o.deleted)return{deleted:1};if(o.banUntil>Date.now())return{banUntil:o.banUntil};try{if(TCA.gifts)TCA.gifts(o.gifts)}catch(e){}await F.S.updateDoc(ref,d);await lbSync(F,user,ref,o);return o}
+  var o=s.data();if(o.deleted)return{deleted:1};if(o.banUntil>Date.now())return{banUntil:o.banUntil};try{TCA.applyLocks(o.locks)}catch(e){}try{if(TCA.gifts)TCA.gifts(o.gifts)}catch(e){}await F.S.updateDoc(ref,d);await lbSync(F,user,ref,o);return o}
 var lbWarned=0;
 function lbWarn(e){if(lbWarned)return;lbWarned=1;toast(((e&&e.code)+'').indexOf('permission')>=0?'Leaderboard OFF is saved on this phone. The admin must publish the new Firebase rules (v2.14) to remove your times online.':'Could not update the leaderboard yet, it will retry')}
 async function lbSync(F,user,ref,o){var on=ST.lbShow!==false;
@@ -2297,6 +2702,41 @@ async function lbSync(F,user,ref,o){var on=ST.lbShow!==false;
   if(!PROF.lbCl){try{var q=await F.S.getDocs(F.S.query(F.S.collection(F.db,'board'),F.S.where('uid','==',user.uid))),b=F.S.writeBatch(F.db),n=0;q.forEach(function(d){b.delete(d.ref);n++});if(n)await b.commit();PROF.lbCl=true;persist()}catch(e){lbWarn(e)}}}
 TCA.lbSwitch=function(){PROF.lbCl=false;persist();lbWarned=0;toast(ST.lbShow!==false?'🏆 Leaderboard ON: your PB and Ao5 will show':'🙈 Leaderboard OFF: your PB and Ao5 are hidden');
   if(localStorage.getItem('tca_acct')){if(!navigator.onLine)toast('Saved. It updates online when you are connected again');else{clearTimeout(PT);PT=setTimeout(pushNow,600)}}else toast('Sign in from COMMUNITY to use the leaderboard')};
+
+/* ====== v2.16.0: pull the admin's app access, RATE THIS APP ====== */
+var lkT=0;
+function pullLocks(){if(Date.now()-lkT<45000)return;lkT=Date.now();if(!localStorage.getItem('tca_acct')||!navigator.onLine)return;
+  fb().then(function(F){return F.auth.authStateReady().then(function(){var u=F.auth.currentUser;if(!u)return;watchMe(F,u);return F.S.getDoc(F.S.doc(F.db,'profiles',u.uid)).then(function(d){if(d.exists())meDoc(F,u,d.data())})})}).catch(function(){})}
+/* v2.19: the member's own profile is watched while the app is open, so an admin gift or a lock change shows up at once. The gift pop-up waits until no solve is running. */
+var WM=null,gkT=0;
+function meDoc(F,u,o){if(!o||o.deleted||o.banUntil>Date.now())return;try{TCA.applyLocks(o.locks)}catch(e){}try{if(TCA.gifts)TCA.gifts(o.gifts)}catch(e){}
+  try{var gc=PROF.gc||[],ack=(Array.isArray(o.gifts)?o.gifts:[]).filter(function(g){return g&&g.id&&gc.indexOf(g.id)>=0&&(o.gk||[]).indexOf(g.id)<0}).map(function(g){return g.id}).slice(0,20);
+    if(ack.length&&Date.now()-gkT>60000){gkT=Date.now();F.S.updateDoc(F.S.doc(F.db,'profiles',u.uid),{gk:F.S.arrayUnion.apply(null,ack)}).catch(function(){})}}catch(e){}}
+function watchMe(F,u){if(WM&&WM.uid===u.uid)return;if(WM&&WM.un)try{WM.un()}catch(e){}WM={uid:u.uid,un:null};
+  try{WM.un=F.S.onSnapshot(F.S.doc(F.db,'profiles',u.uid),function(d){if(d.exists())meDoc(F,u,d.data())},function(){WM=null})}catch(e){WM=null}}
+var RATE_KEY='tca_rate_v1';
+function rateGet(){try{return JSON.parse(localStorage.getItem(RATE_KEY)||'null')}catch(e){return null}}
+function rateSet(o){try{localStorage.setItem(RATE_KEY,JSON.stringify(o))}catch(e){}}
+async function ratePush(F,user){var R=rateGet();if(!R||!R.stars||R.sent)return;var nm=localStorage.getItem('tca_acct')||'',v='';try{v=window.TCA_ABOUT.app.version}catch(e){}
+  await F.S.setDoc(F.S.doc(F.db,'ratings',user.uid),{uid:user.uid,name:String(nm).slice(0,20),stars:R.stars,text:String(R.text||'').slice(0,300),ts:R.ts||Date.now(),v:String(v)});R.sent=1;rateSet(R)}
+function rateSend(){if(!navigator.onLine)return;fb().then(function(F){return F.auth.authStateReady().then(function(){var u=F.auth.currentUser;if(u)return ratePush(F,u)})}).catch(function(){})}
+function rateSheet(manual){
+  if($('tcaRate'))return;
+  if(!$('tcaRateCss')){var cs=document.createElement('style');cs.id='tcaRateCss';cs.textContent='#tcaRate{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(3,6,18,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#tcaRate .rb{width:100%;max-width:22rem;background:linear-gradient(160deg,#101a3c,#0a1128);border:1px solid rgba(255,214,102,.35);border-radius:1.1rem;padding:1.1rem 1rem;text-align:center;color:#eaf0ff;box-shadow:0 1rem 3rem rgba(0,0,0,.6)}#tcaRate h3{margin:.2rem 0;letter-spacing:.12em;color:#ffe58a;font-size:1.05rem}#tcaRate p{margin:.25rem 0;font-size:.8rem;color:#9db0dc}#tcaRate .rs{display:flex;justify-content:center;gap:.2rem;margin:.7rem 0 .2rem}#tcaRate .rs button{background:none;border:0;font-size:2.2rem;line-height:1;color:#46527a;padding:.1rem .15rem}#tcaRate .rs button.on{color:#ffc933;text-shadow:0 0 .5em rgba(255,201,51,.6)}#tcaRate .rl{height:1.1rem;font-weight:800;font-size:.78rem;color:#ffe58a;letter-spacing:.06em}#tcaRate textarea{width:100%;box-sizing:border-box;min-height:4.6rem;margin-top:.5rem;border-radius:.6rem;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;padding:.5rem;font:inherit;font-size:.85rem;resize:none}#tcaRate .rr{display:flex;gap:.5rem;margin-top:.7rem}#tcaRate .rr button{flex:1;padding:.65rem;border-radius:.7rem;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-weight:800;letter-spacing:.06em}#tcaRate .rr button.go{background:linear-gradient(180deg,#ffd75e,#e8a91c);color:#2a1b00;border:0}';document.head.appendChild(cs)}
+  var R=rateGet()||{},st=Number(R.stars)||0,LB=['','POOR','FAIR','GOOD','GREAT','AMAZING!'],o=document.createElement('div');o.id='tcaRate';
+  o.innerHTML='<div class="rb"><div style="font-size:1.8rem">\u2B50</div><h3>RATE TCA TIMER</h3><p>Made by <b style="color:#fff">John Cris</b>. Tell us how you like the app.</p><div class="rs"></div><div class="rl" id="trL"></div><textarea id="trT" maxlength="300" placeholder="Write a short description (optional)"></textarea><div class="rr"><button id="trX">'+(manual?'CLOSE':'LATER')+'</button><button class="go" id="trG">SEND</button></div></div>';
+  document.body.appendChild(o);
+  var box=o.querySelector('.rs'),L=o.querySelector('#trL'),T=o.querySelector('#trT');T.value=String(R.text||'');
+  function paint(){Array.prototype.forEach.call(box.children,function(b,i){b.classList.toggle('on',i<st);b.textContent=i<st?'\u2605':'\u2606'});L.textContent=LB[st]||'Tap the stars'}
+  for(var i=1;i<=5;i++)(function(k){var b=document.createElement('button');b.onclick=function(){st=k;paint()};box.appendChild(b)})(i);paint();
+  o.querySelector('#trX').onclick=function(){if(!manual){try{localStorage.setItem('tca_rate_skip',String((+localStorage.getItem('tca_rate_skip')||0)+1))}catch(e){}}o.remove()};
+  o.querySelector('#trG').onclick=function(){if(!st){toast('Tap the stars first (1 to 5)');return}
+    rateSet({stars:st,text:T.value.trim().slice(0,300),ts:Date.now(),sent:0});o.remove();
+    if(localStorage.getItem('tca_acct'))toast('Thank you for rating TCA TIMER! \u2605'+st);else toast('Thank you! Your rating is sent when you sign in');rateSend()}}
+function rateAuto(){try{var R=rateGet();if(R&&R.stars)return;var n=(+localStorage.getItem('tca_opens')||0)+1;localStorage.setItem('tca_opens',String(n));var sk=+localStorage.getItem('tca_rate_skip')||0;if(!(sk===0||(sk===1&&n>=6)))return;var tries=0;
+  (function w(){if(++tries>40)return;var busy=cur.state!=='idle'||$('tcaLogin')||$('tcaAdm')||$('tcaCom')||sheetWrap.classList.contains('on');if(busy)return void setTimeout(w,1500);rateSheet(false)})()}catch(e){}}
+TCA.openRate=rateSheet;
+setTimeout(pullLocks,3500);document.addEventListener('visibilitychange',function(){if(!document.hidden)pullLocks()});setTimeout(rateAuto,6000);
 function blocked(F,o){if(o.deleted)return 'This account was removed.';if(o.banUntil>Date.now())return 'Suspended until '+new Date(o.banUntil).toLocaleString();return ''}
 function enter(name){try{localStorage.setItem('tca_acct',name)}catch(e){toast('Could not remember the sign-in on this phone')}if(!PROF.name){PROF.name=name.slice(0,20);persist()}var L=$('tcaLogin');if(L)L.remove();toast('Welcome, '+name);setTimeout(function(){toast('💾 Tip: export a backup often (SETTINGS > DATA)')},2800)}
 function msg(t,ok){var m=$('tlMsg');m.textContent=t;m.className=ok?'ok':''}
@@ -2421,9 +2861,9 @@ function adCheat(A,F,Bd){
   if(!can(2)){Bd.innerHTML='<div class="adBox"><h4>CHEATS</h4><div class="adLk">needs ADMIN or higher</div></div>';return}
   if(!TCA.adCheats){Bd.innerHTML='<div class="adBox">Cheats did not load.</div>';return}
   TCA.adCheats(Bd,{F:F,by:ADM.un,say:function(t){adSay(t)},adSay:adSay,adRun:adRun,adLog:adLog,adAsk:adAsk,members:function(){return AS.P}})}
-function adShow(A,F){var T=[['mem','MEMBERS'],['bd','BOARD'],['rl','ROLES'],['nw','NEWS'],['lg','LOG'],['tl','TOOLS'],['ch','CHEATS']],tb=A.querySelector('#adTb'),Bd=A.querySelector('#adBd');tb.innerHTML='';
+function adShow(A,F){var T=[['mem','MEMBERS'],['bd','BOARD'],['rl','ROLES'],['nw','NEWS'],['lg','LOG'],['rt','RATINGS'],['tl','TOOLS'],['ch','CHEATS']],tb=A.querySelector('#adTb'),Bd=A.querySelector('#adBd');tb.innerHTML='';
   T.forEach(function(t){var b=document.createElement('button');b.className='adB'+(AS.tab===t[0]?' on':'');b.textContent=t[1];b.onclick=function(){AS.tab=t[0];adShow(A,F)};tb.appendChild(b)});
-  ({mem:adMem,bd:adBoard,rl:adRoles,nw:adNews,lg:adLogView,tl:adTools,ch:adCheat})[AS.tab](A,F,Bd)}
+  ({mem:adMem,bd:adBoard,rl:adRoles,nw:adNews,lg:adLogView,rt:adRate,tl:adTools,ch:adCheat})[AS.tab](A,F,Bd)}
 
 /* ---------------- MEMBERS ---------------- */
 function adMem(A,F,Bd){var now=Date.now(),st={n:0,on:0,d1:0,d7:0,k:0,h:0,x:0};
@@ -2454,10 +2894,36 @@ function adSheet(A,F,id){var p=AS.P.filter(function(x){return x.id===id})[0];if(
    '<div class="adSec"><h5>🚫 LEADERBOARD</h5>'+(can(1)?(low||!r0?'<button class="adB r" id="shH" style="width:100%">'+(o.noBoard?'TURN LEADERBOARD ON FOR THIS MEMBER':'TURN LEADERBOARD OFF FOR THIS MEMBER (REMOVES THEIR TIMES)')+'</button><p>Hidden members can still use the timer, but their times are not published.</p>':'<div class="adLk">Not allowed for this member.</div>'):lock(1))+'</div>'+
    '<div class="adSec"><h5>🏷 BADGE (shown on their profile)</h5>'+(can(2)?'<select class="adI" id="shB">'+bo+'</select><input class="adI" id="shBc" maxlength="14" placeholder="or type your own (14 letters)" value="'+(o.badge&&BADGES.indexOf(o.badge)<0?xs(o.badge):'')+'"><button class="adB g" id="shBs" style="width:100%">SAVE BADGE</button>':lock(2))+'</div>'+
    '<div class="adSec"><h5>🛡 STAFF ROLE</h5>'+(can(3)?(own||r0==='owner'?'<div class="adLk">The owner role cannot be changed here.</div>':'<select class="adI" id="shR">'+ro+'</select><button class="adB g" id="shRs" style="width:100%">SAVE ROLE</button><p>The person signs in to ADMIN with their username and the admin code and only sees what the role allows.</p>'):lock(3))+'</div>'+
-   '<div class="adSec"><h5>🗑 ACCOUNT</h5>'+(can(2)?(low||!r0?(o.deleted?'<button class="adB g" id="shX2" style="width:100%">RESTORE ACCOUNT</button>':'<button class="adB r" id="shX2" style="width:100%">DELETE ACCOUNT</button><p>Removes their picture, points and leaderboard times. They can no longer sign in.</p>'):'<div class="adLk">Not allowed for this member.</div>'):lock(2))+'</div></div>';
+   (function(){var now=Date.now(),LK=o.locks||{},names=[['cam','CAMERA'],['ai','AI BATTLE'],['duel','1V1 DUEL']];
+  function stt(k){var v=LK[k],e=Number(LK[k+'End'])||0,b='display:block;font-size:.78rem;font-weight:900;margin-top:.15rem;';
+    if(typeof v!=='boolean')return '<b style="'+b+'color:#9db8ff">not set (uses the app default)</b>';
+    if(v===true)return '<b style="'+b+'color:#ff9bb0">\uD83D\uDD12 LOCKED</b>';
+    if(e>0&&e<=now)return '<b style="'+b+'color:#ff9bb0">\uD83D\uDD12 LOCKED (the unlocked time is over)</b>';
+    if(e>0)return '<b style="'+b+'color:#3ddc97">\u2705 UNLOCKED until '+xs(new Date(e).toLocaleString())+'</b>';
+    return '<b style="'+b+'color:#3ddc97">\u2705 UNLOCKED (permanent)</b>'}
+  function box(k,lab,all){return '<div style="border:1px solid rgba(255,255,255,.16);border-radius:.7rem;padding:.55rem;margin:.45rem 0;background:rgba(255,255,255,.04)"><div style="font-weight:900;letter-spacing:.06em">'+lab+(all?'':'')+'</div>'+(all?'<div style="font-size:.72rem;opacity:.8">applies to Camera, AI Battle and 1V1 Duel together</div>':stt(k))
+    +'<div class="adRow" style="margin-top:.4rem"><button class="adB r" data-lk="'+k+'" data-a="lock" style="width:100%">\uD83D\uDD12 LOCK'+(all?' ALL THREE':'')+'</button></div>'
+    +'<div style="font-size:.72rem;margin:.4rem 0 .2rem;letter-spacing:.08em">UNLOCK FOR (type a number, then tap the time):</div>'
+    +'<input class="adI" id="lkN_'+k+'" type="number" min="1" max="999" inputmode="numeric" placeholder="number, for example 30">'
+    +'<div class="adRow"><button class="adB g" data-lk="'+k+'" data-a="m">MINUTES</button><button class="adB g" data-lk="'+k+'" data-a="h">HOURS</button></div>'
+    +'<div class="adRow"><button class="adB g" data-lk="'+k+'" data-a="d">DAYS</button><button class="adB g" data-lk="'+k+'" data-a="p">PERMANENT</button></div></div>'}
+  return '<div class="adSec"><h5>\uD83D\uDD13 APP ACCESS (Camera, AI Battle and 1V1 Duel)</h5>'+(can(2)?names.map(function(n){return box(n[0],n[1],false)}).join('')+box('all','ALL THREE AT ONCE',true)
+    +'<p>Works for any account, also yours. It applies when that member opens the app with internet (or at once if the app is already open) and stays saved on their phone. A timed unlock locks again by itself when the time is over, even offline (it uses the phone clock).</p>':lock(2))+'</div>'})()+'<div class="adSec"><h5>🗑 ACCOUNT</h5>'+(can(2)?(low||!r0?(o.deleted?'<button class="adB g" id="shX2" style="width:100%">RESTORE ACCOUNT</button>':'<button class="adB r" id="shX2" style="width:100%">DELETE ACCOUNT</button><p>Removes their picture, points and leaderboard times. They can no longer sign in.</p>'):'<div class="adLk">Not allowed for this member.</div>'):lock(2))+'</div></div>';
   A.appendChild(ov);var q=function(i){return ov.querySelector('#'+i)};
   if(can(2)&&TCA.adGive&&!o.deleted){var xg=document.createElement('div');xg.className='adSec';ov.querySelector('.adCard').appendChild(xg);TCA.adGive(xg,{F:F,id:id,o:o,by:ADM.un,adRun:adRun,adLog:adLog,adAsk:adAsk,adSay:adSay,done:again})}
   q('shX').onclick=function(){ov.remove()};
+  function lkSave(msgT,data,mapped,act){return adRun(msgT,async function(){await S.updateDoc(S.doc(F.db,'profiles',id),data);o.locks=Object.assign({},o.locks||{},mapped);await adLog(F,act,o.username)})}
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-lk]'),function(bt){bt.onclick=async function(){
+    var k=bt.dataset.lk,a=bt.dataset.a,keys=k==='all'?['cam','ai','duel']:[k],data={},mapped={},nm=k==='all'?'all three':({cam:'Camera',ai:'AI Battle',duel:'1V1 Duel'})[k],act,end=0,txt;
+    if(a!=='lock'&&a!=='p'){var inp=q('lkN_'+k),n=inp?Math.floor(Number(inp.value)):0;
+      if(!(n>=1&&n<=999)){inp&&inp.focus();TCA.toast('Type a number from 1 to 999 first');return}
+      var unit=a==='m'?60000:a==='h'?3600000:86400000;end=Date.now()+n*unit;txt=n+' '+(a==='m'?'minute':a==='h'?'hour':'day')+(n>1?'s':'')}
+    keys.forEach(function(x){
+      if(a==='lock'){data['locks.'+x]=true;data['locks.'+x+'End']=0;mapped[x]=true;mapped[x+'End']=0}
+      else{data['locks.'+x]=false;data['locks.'+x+'End']=a==='p'?0:end;mapped[x]=false;mapped[x+'End']=a==='p'?0:end}});
+    act='ACCESS '+nm+(a==='lock'?' LOCKED':a==='p'?' UNLOCKED permanent':' UNLOCKED for '+txt);
+    if(await lkSave((a==='lock'?'Lock ':'Unlock ')+nm,data,mapped,act))again()}});
+
   if(q('shK'))q('shK').onclick=async function(){var ms=bn?0:Number(q('shD').value);if(await adRun((bn?'Unkick ':'Kick ')+o.username,async function(){await S.updateDoc(S.doc(F.db,'profiles',id),{banUntil:ms?now+ms:0});o.banUntil=ms?now+ms:0;await adLog(F,ms?'KICK '+adDur(ms):'UNKICK',o.username)}))again()};
   if(q('shH'))q('shH').onclick=async function(){var on=!o.noBoard;if(on&&!await adAsk('Hide '+o.username+'?','Their leaderboard times are deleted now and no new ones are accepted until you show them again.'))return;
     if(await adRun((on?'Hide ':'Show ')+o.username,async function(){await S.updateDoc(S.doc(F.db,'profiles',id),{noBoard:on});o.noBoard=on;var n=0;if(on)n=await adWipe(F,'board',[S.where('uid','==',id)],'del');await adLog(F,on?'HIDE FROM BOARD':'SHOW ON BOARD',o.username);return on?n+' times removed':null}))again()};
@@ -2466,6 +2932,27 @@ function adSheet(A,F,id){var p=AS.P.filter(function(x){return x.id===id})[0];if(
   if(q('shX2'))q('shX2').onclick=async function(){if(!o.deleted){if(!await adAsk('Delete '+o.username+'?','Their picture, points and leaderboard times are removed and they can no longer sign in.','DELETE'))return;
       if(await adRun('Delete '+o.username,async function(){await S.updateDoc(S.doc(F.db,'profiles',id),{deleted:true,logo:'',thumb:'',rank:'',pts:0});await adWipe(F,'board',[S.where('uid','==',id)],'del');o.deleted=true;await adLog(F,'DELETE MEMBER',o.username)}))again()}
     else if(await adRun('Restore '+o.username,async function(){await S.updateDoc(S.doc(F.db,'profiles',id),{deleted:false});o.deleted=false;await adLog(F,'RESTORE MEMBER',o.username)}))again()}}
+
+
+/* ---------------- RATINGS (v2.16.0) ---------------- */
+async function adRate(A,F,Bd){var S=F.S;Bd.innerHTML='<div class="adBox"><div class="cmMsg">Loading ratings\u2026</div></div>';
+  var rows=[];try{var r=await S.getDocs(S.collection(F.db,'ratings'));r.forEach(function(d){var o=d.data();rows.push({id:d.id,name:String(o.name||'?'),stars:Number(o.stars)||0,text:String(o.text||''),ts:Number(o.ts)||0,v:String(o.v||'')})})}
+  catch(e){Bd.innerHTML='<div class="adBox"><div class="adLk">Could not load the ratings: '+xs(String(e.code||e.message).replace('permission-denied','permission-denied. Publish the new firestore.rules (version 2.16).'))+'</div></div>';return}
+  rows=rows.filter(function(x){return x.stars>=1&&x.stars<=5});
+  var n=rows.length,sum=0,dist=[0,0,0,0,0,0],wc=0,w7=0,now=Date.now();
+  rows.forEach(function(x){sum+=x.stars;dist[x.stars]++;if(x.text)wc++;if(now-x.ts<6048e5)w7++});
+  var avg=n?sum/n:0,rd=Math.round(avg),good=dist[4]+dist[5],bad=dist[1]+dist[2];
+  var bars=[5,4,3,2,1].map(function(k){var pc=n?Math.round(dist[k]*100/n):0;return'<div style="display:flex;align-items:center;gap:.4rem;margin:.25rem 0;font-size:.78rem"><b style="width:2.3rem">'+k+' \u2605</b><div style="flex:1;height:.7rem;border-radius:.4rem;background:rgba(255,255,255,.08);overflow:hidden"><div style="height:100%;width:'+pc+'%;background:linear-gradient(90deg,#ffd75e,#e8a91c)"></div></div><span style="width:4.8rem;text-align:right">'+dist[k]+' \u00B7 '+pc+'%</span></div>'}).join('');
+  Bd.innerHTML='<div class="adBox"><div style="text-align:center"><div style="font-size:2.4rem;font-weight:900;color:#ffe58a">'+(n?avg.toFixed(2):'-')+' <small style="font-size:.9rem;color:#9db0dc">/ 5</small></div><div style="font-size:1.3rem;color:#ffc933;letter-spacing:.1em">'+'\u2605'.repeat(rd)+'\u2606'.repeat(5-rd)+'</div><div style="color:#9db0dc;font-size:.78rem">'+n+' rating'+(n===1?'':'s')+'</div></div><div style="margin-top:.5rem">'+bars+'</div>'+
+   '<div class="adChips"><span class="adChip"><b>'+(n?Math.round(good*100/n):0)+'%</b> happy (4-5 \u2605)</span><span class="adChip"><b>'+bad+'</b> unhappy (1-2 \u2605)</span><span class="adChip"><b>'+wc+'</b> with description</span><span class="adChip"><b>'+w7+'</b> this week</span></div></div>'+
+   '<div class="adBox"><div class="adRow"><select class="adI" id="rtF"><option value="0">All stars</option><option value="5">5 \u2605</option><option value="4">4 \u2605</option><option value="3">3 \u2605</option><option value="2">2 \u2605</option><option value="1">1 \u2605</option><option value="t">With description</option></select><select class="adI" id="rtS"><option value="new">Newest</option><option value="old">Oldest</option><option value="hi">Highest</option><option value="lo">Lowest</option></select></div><div id="rtL"></div></div>';
+  var f=Bd.querySelector('#rtF'),so=Bd.querySelector('#rtS'),Lb=Bd.querySelector('#rtL');
+  function draw(){var L=rows.filter(function(x){return f.value==='0'||(f.value==='t'?!!x.text:x.stars===Number(f.value))});
+    L.sort(function(a,b){return so.value==='old'?a.ts-b.ts:so.value==='hi'?b.stars-a.stars||b.ts-a.ts:so.value==='lo'?a.stars-b.stars||b.ts-a.ts:b.ts-a.ts});
+    Lb.innerHTML=L.slice(0,200).map(function(x){return'<div class="adR" style="cursor:default;align-items:flex-start"><div class="adN"><b>'+xs(x.name)+'</b><span class="adP bd">'+'\u2605'.repeat(x.stars)+'\u2606'.repeat(5-x.stars)+'</span><small>'+(x.ts?new Date(x.ts).toLocaleString():'')+(x.v?' \u00B7 v'+xs(x.v):'')+'</small>'+(x.text?'<div style="white-space:pre-wrap;word-break:break-word;margin-top:.25rem;font-size:.82rem">'+xs(x.text)+'</div>':'')+'</div>'+(can(2)?'<button class="adB r" data-id="'+xs(x.id)+'">\uD83D\uDDD1</button>':'')+'</div>'}).join('')||'<div class="cmMsg">No ratings here yet</div>';
+    Array.prototype.forEach.call(Lb.querySelectorAll('button[data-id]'),function(b){b.onclick=async function(){var id=b.dataset.id,x=rows.filter(function(y){return y.id===id})[0];if(!x)return;if(!await adAsk('Delete this rating?','The rating of '+x.name+' is removed.','DELETE'))return;
+      if(await adRun('Delete rating',async function(){await S.deleteDoc(S.doc(F.db,'ratings',id));await adLog(F,'DELETE RATING',x.name)}))adRate(A,F,Bd)}})}
+  f.onchange=draw;so.onchange=draw;draw()}
 
 /* ---------------- BOARD ---------------- */
 function adAcctBox(){return '<div class="adBox"><h4>👤 ACCOUNT ON THE LEADERBOARD</h4>'+(can(1)?'<p>Pick an account, then turn its leaderboard ON or OFF. OFF removes their times and keeps them off the board until you turn it ON again. ✅ = ON, ⛔ = OFF.</p><input class="adI" id="abQ" placeholder="search a username" autocomplete="off"><select class="adI" id="abU"></select><div id="abSt" style="margin:.3rem 0;font-weight:800"></div><div class="adRow"><button class="adB g" id="abOn">TURN ON</button><button class="adB r" id="abOff">TURN OFF</button></div>':'<div class="adLk">🔒 needs MODERATOR or higher</div>')+'</div>'}
@@ -2481,16 +2968,22 @@ function adAcct(F,Bd){if(!can(1))return;var S=F.S,U=Bd.querySelector('#abU'),Q=B
     if(await adRun('Turn OFF '+p.o.username,async function(){await S.updateDoc(S.doc(F.db,'profiles',p.id),{noBoard:true});p.o.noBoard=true;var n=await adWipe(F,'board',[S.where('uid','==',p.id)],'del');await adLog(F,'HIDE FROM BOARD',p.o.username);return n+' times removed'}))opts()}}
 async function adBoard(A,F,Bd){var S=F.S,sn=curSeason(),w=weekId(Date.now()),po=PZ.map(function(z){return'<option value="'+z[0]+'"'+(AS.bp===z[0]?' selected':'')+'>'+z[1]+'</option>'}).join('');
   Bd.innerHTML=adAcctBox()+'<div class="adBox"><h4>📊 LEADERBOARD NOW (season '+sn+')</h4><div class="adChips" id="abC"><span class="adChip">counting…</span></div></div>'+
-   '<div class="adBox"><h4>👀 TOP TIMES</h4><div class="adRow" style="margin:0"><select class="adI" id="abP">'+po+'</select><select class="adI" id="abM"><option value="cur">Latest ao5</option><option value="pb">Best single</option><option value="wk">Weekly ao5</option></select></div><p>'+(can(1)?'✕ removes one time. 🚫 removes the member from the leaderboard. A time you remove comes back if the person still has it on their phone; use 🚫 to keep a cheater off.':'You can look, but removing needs MODERATOR.')+'</p><div id="abL"></div></div>'+
+   '<div class="adBox"><h4>👀 TOP TIMES</h4><div class="adRow" style="margin:0"><select class="adI" id="abP">'+po+'</select><select class="adI" id="abM"><option value="cur">Latest ao5</option><option value="pb">Best single</option><option value="wk">Weekly ao5</option></select></div><p>'+(can(1)?'✕ removes only the time you are looking at (PB, latest Ao5 or weekly Ao5 depending on the list). The member\'s other times stay. 🚫 removes the member from the leaderboard. A time you remove comes back if the person still has it on their phone; use 🚫 to keep a cheater off.':'You can look, but removing needs MODERATOR.')+'</p><div id="abL"></div></div>'+
    '<div class="adBox"><h4>♻ RESET THE LEADERBOARD</h4>'+(can(2)?'<p>Phones with app 2.8 clear their own season times on the next sync, so the board stays empty. Phones still on an older app can push old times back.</p><div class="adRow" style="flex-direction:column"><button class="adB r" id="abW">RESET THE WEEKLY BOARD</button><div class="adRow" style="margin:0"><select class="adI" id="abZ">'+po+'</select><button class="adB r" id="abPz">RESET THIS PUZZLE</button></div><button class="adB r" id="abS">RESET THIS SEASON (ALL PUZZLES)</button>'+(can(3)?'<button class="adB r" id="abA">DELETE EVERYTHING (ALL SEASONS)</button>':'')+'</div>':'<div class="adLk">🔒 needs ADMIN or higher</div>')+'</div>';
   adAcct(F,Bd);
   adCount(F,[]).then(function(t){return Promise.all([t,adCount(F,[S.where('s','==','s'+sn)]),adCount(F,[S.where('w','==',w)])])}).then(function(c){var e=Bd.querySelector('#abC');if(e)e.innerHTML='<span class="adChip"><b>'+c[0]+'</b> entries in total</span><span class="adChip"><b>'+c[1]+'</b> this season</span><span class="adChip"><b>'+c[2]+'</b> in this week</span>'}).catch(function(){var e=Bd.querySelector('#abC');if(e)e.innerHTML='<span class="adChip">could not count</span>'});
   var L=Bd.querySelector('#abL'),pp=Bd.querySelector('#abP'),mm=Bd.querySelector('#abM');mm.value=AS.bm;
-  async function list(){AS.bp=pp.value;AS.bm=mm.value;L.innerHTML='<div class="cmMsg"><span class="spn"></span>Loading…</div>';var wk=AS.bm==='wk',c=[S.where('s','==','s'+sn),S.where('p','==',AS.bp)];if(wk)c.push(S.where('w','==',w));c.push(S.orderBy(wk?'wt':AS.bm));c.push(S.limit(25));
-    try{var r=await S.getDocs(S.query.apply(null,[S.collection(F.db,'board')].concat(c))),h='',n=0;r.forEach(function(d){var o=d.data(),v=wk?o.wt:o[AS.bm];n++;h+='<div class="adR" style="cursor:default" data-d="'+xs(d.id)+'" data-u="'+xs(o.uid)+'"><span style="color:#9db8ff;width:1.4rem">'+n+'</span><div class="adN"><b>'+xs(o.username)+'</b></div><i>'+tm(v)+'</i>'+(can(1)?'<button class="adB r" data-a="x">✕</button><button class="adB r" data-a="h">🚫</button>':'')+'</div>'});
+  async function list(){AS.bp=pp.value;AS.bm=mm.value;L.innerHTML='<div class="cmMsg"><span class="spn"></span>Loading…</div>';var DOCS={},wk=AS.bm==='wk',c=[S.where('s','==','s'+sn),S.where('p','==',AS.bp)];if(wk)c.push(S.where('w','==',w));c.push(S.orderBy(wk?'wt':AS.bm));c.push(S.limit(25));
+    try{var r=await S.getDocs(S.query.apply(null,[S.collection(F.db,'board')].concat(c))),h='',n=0;r.forEach(function(d){var o=d.data(),v=wk?o.wt:o[AS.bm];DOCS[d.id]=o;n++;h+='<div class="adR" style="cursor:default" data-d="'+xs(d.id)+'" data-u="'+xs(o.uid)+'"><span style="color:#9db8ff;width:1.4rem">'+n+'</span><div class="adN"><b>'+xs(o.username)+'</b></div><i>'+tm(v)+'</i>'+(can(1)?'<button class="adB r" data-a="x">✕</button><button class="adB r" data-a="h">🚫</button>':'')+'</div>'});
       L.innerHTML=h||'<div class="cmMsg">No times here</div>';
       Array.prototype.forEach.call(L.querySelectorAll('button'),function(b){b.onclick=async function(){var row=b.parentNode,nm=row.querySelector('b').textContent;
-        if(b.dataset.a==='x'){if(await adRun('Remove time of '+nm,async function(){await S.deleteDoc(S.doc(F.db,'board',row.dataset.d));await adLog(F,'REMOVE TIME '+(PN[AS.bp]||AS.bp),nm)}))row.remove()}
+        if(b.dataset.a==='x'){var kd=AS.bm,did=row.dataset.d,od=DOCS[did]||{},lab=kd==='pb'?'best single (PB)':kd==='wk'?'weekly Ao5':'latest Ao5',has=function(k){return typeof od[k]==='number'};
+          if(await adRun('Remove '+lab+' of '+nm,async function(){var ref=S.doc(F.db,'board',did),up={},left;
+            if(kd==='pb'){up.pb=S.deleteField();left=has('cur')||has('wt')}
+            else if(kd==='wk'){up.w=S.deleteField();up.wt=S.deleteField();up.wtier=S.deleteField();left=has('cur')||has('pb')}
+            else{up.cur=S.deleteField();left=has('pb')||has('wt')}
+            if(left)await S.updateDoc(ref,up);else await S.deleteDoc(ref);
+            await adLog(F,'REMOVE '+(kd==='pb'?'PB':kd==='wk'?'WEEKLY AO5':'AO5')+' '+(PN[AS.bp]||AS.bp),nm)}))row.remove()}
         else{if(!await adAsk('Hide '+nm+'?','All their leaderboard times are deleted and they are kept off the leaderboard until you show them again (MEMBERS).'))return;
           if(await adRun('Hide '+nm,async function(){await S.updateDoc(S.doc(F.db,'profiles',row.dataset.u),{noBoard:true});var n=await adWipe(F,'board',[S.where('uid','==',row.dataset.u)],'del');await adLog(F,'HIDE FROM BOARD',nm);var p=AS.P.filter(function(x){return x.id===row.dataset.u})[0];if(p)p.o.noBoard=true;return n+' times removed'}))list()}}})}
     catch(e){L.innerHTML='<div class="cmMsg">Could not load ('+xs(((e.code||e.message)+'').replace('failed-precondition','index missing: do the 3 indexes of the tutorial'))+')</div>'}}
@@ -2534,14 +3027,24 @@ async function adLogView(A,F,Bd){var S=F.S;Bd.innerHTML='<div class="cmMsg"><spa
   catch(e){Bd.innerHTML='<div class="adBox">Could not read the log ('+xs((e.code||e.message)+'')+'). Publish the new firestore.rules (Firebase setup 2.8).</div>'}}
 
 /* ---------------- TOOLS ---------------- */
-function adTools(A,F,Bd){Bd.innerHTML='<div class="adBox"><h4>🧰 TOOLS</h4><div class="adRow" style="flex-direction:column"><button class="adB" id="tlCh"'+(can(2)?'':' disabled')+'>🥊 CHALLENGES'+(can(2)?'':' (needs ADMIN)')+'</button><button class="adB" id="tlK">📡 FIREBASE CHECK</button><button class="adB" id="tlE"'+(can(2)?'':' disabled')+'>📋 EXPORT MEMBERS (CSV)'+(can(2)?'':' (needs ADMIN)')+'</button><button class="adB" id="tlR">🔄 REFRESH ALL DATA</button></div><div id="tlO"></div></div><div class="adBox"><h4>YOU</h4><p>Signed in as <b>'+xs(ADM.un)+'</b> · role <b>'+RN[ADM.role]+'</b></p></div>';
-  var q=function(i){return Bd.querySelector('#'+i)};q('tlCh').onclick=function(){chAdmin(F)};q('tlK').onclick=function(){fbCheck(q('tlO'),F,true)};
+function adTools(A,F,Bd){Bd.innerHTML='<div class="adBox"><h4>🧰 TOOLS</h4><div class="adRow" style="flex-direction:column"><button class="adB" id="tlCh"'+(can(2)?'':' disabled')+'>🥊 CHALLENGES'+(can(2)?'':' (needs ADMIN)')+'</button><button class="adB" id="tlK">📡 FIREBASE CHECK</button><button class="adB" id="tlE"'+(can(2)?'':' disabled')+'>📋 EXPORT MEMBERS (CSV)'+(can(2)?'':' (needs ADMIN)')+'</button><button class="adB" id="tlR">🔄 REFRESH ALL DATA</button></div><div id="tlO"></div></div><div class="adBox"><h4>⚔️ 1V1 DUEL (TURN SERVER)</h4>'+(can(2)?'<p>Live video works with a free STUN server for most phones. Phones on strict mobile networks need a <b>TURN server</b>. Put its address here (no new app needed). Leave empty to use STUN only.</p><input class="adI" id="dtU" placeholder="turn:your.server.com:3478, turns:your.server.com:443?transport=tcp" autocapitalize="off"><input class="adI" id="dtN" placeholder="TURN username" autocapitalize="off"><input class="adI" id="dtP" placeholder="TURN password / credential" autocapitalize="off"><div class="adRow"><button class="adB g" id="dtS">SAVE TURN</button><button class="adB r" id="dtC">CLEAR</button></div><div id="dtO"></div>':'<div class="adLk">Needs ADMIN.</div>')+'</div><div class="adBox"><h4>YOU</h4><p>Signed in as <b>'+xs(ADM.un)+'</b> · role <b>'+RN[ADM.role]+'</b></p></div>';
+  var q=function(i){return Bd.querySelector('#'+i)};q('tlCh').onclick=function(){chAdmin(F)};
+  if(q('dtS')){var dtS=F.S,dtRef=dtS.doc(F.db,'config','duel');
+    /* paste the WHOLE Metered iceServers code: the addresses, the username and the credential are picked out and filled in */
+    function dtFix(){var raw=q('dtU').value;if(!/urls|credential|username/i.test(raw))return;var us=[],m,re=/urls["']?\s*:\s*["'](turns?:[^"']+)["']/gi;while((m=re.exec(raw)))if(us.indexOf(m[1])<0)us.push(m[1]);
+      var mu=/username["']?\s*:\s*["']([^"']+)["']/i.exec(raw),mc=/credential["']?\s*:\s*["']([^"']+)["']/i.exec(raw);if(us.length)q('dtU').value=us.join(',');if(mu)q('dtN').value=mu[1];if(mc)q('dtP').value=mc[1]}
+    q('dtU').addEventListener('input',dtFix);
+    dtS.getDoc(dtRef).then(function(d){if(!d.exists()||!q('dtU'))return;var c=d.data();q('dtU').value=c.turnUrls||'';q('dtN').value=c.turnUser||'';q('dtP').value=c.turnPass||''}).catch(function(){});
+    q('dtS').onclick=async function(){dtFix();var u=q('dtU').value.trim(),n=q('dtN').value.trim(),p=q('dtP').value.trim();if(u&&!/^turns?:/i.test(u.split(',')[0].trim())){q('dtO').innerHTML='<p style="color:#ff9bb0">The address must start with turn: or turns:</p>';return}
+      if(await adRun('Save TURN server',async function(){await dtS.setDoc(dtRef,{turnUrls:u.slice(0,300),turnUser:n.slice(0,120),turnPass:p.slice(0,200),at:Date.now(),by:ADM.un});await adLog(F,'DUEL TURN '+(u?'SET':'CLEARED'),'-')}))q('dtO').innerHTML='<p style="color:#3ddc97">Saved. New duels use it.</p>'};
+    q('dtC').onclick=async function(){if(await adRun('Clear TURN server',async function(){await dtS.setDoc(dtRef,{turnUrls:'',turnUser:'',turnPass:'',at:Date.now(),by:ADM.un});await adLog(F,'DUEL TURN CLEARED','-')})){q('dtU').value='';q('dtN').value='';q('dtP').value='';q('dtO').innerHTML='<p style="color:#3ddc97">Cleared. STUN only.</p>'}}}
+q('tlK').onclick=function(){fbCheck(q('tlO'),F,true)};
   q('tlR').onclick=async function(){await adRun('Refresh',function(){return adLoad(F)});adShow(A,F)};
   q('tlE').onclick=function(){var n=Date.now(),rows=[['username','rank','points','solves','last_seen','role','badge','status']];AS.P.forEach(function(p){var o=p.o,lk=String(o.username||'').toLowerCase(),t=adT(o);rows.push([o.username,o.rank||'',o.pts||0,o.n||0,t?new Date(t).toISOString():'',roleOf(lk)||'',o.badge||'',o.deleted?'deleted':o.banUntil>n?'kicked':o.noBoard?'hidden':'ok'])});
     var csv=rows.map(function(r){return r.map(function(c){c=String(c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n');q('tlO').innerHTML='<textarea class="adI" id="tlT" style="min-height:9rem;font-size:.7rem"></textarea>';var t=q('tlT');t.value=csv;t.select();try{navigator.clipboard.writeText(csv).then(function(){adSay('✅ Copied '+(rows.length-1)+' members')},function(){adSay('Long-press the box and copy')})}catch(e){adSay('Long-press the box and copy')}}}
 
 /* ---------- COMMUNITY: daily goal, share card, leaderboards, member profiles, challenges ---------- */
-var CH=null,PZ=[['333','3x3'],['222','2x2'],['444','4x4'],['555','5x5'],['666','6x6'],['777','7x7'],['pyra','Pyraminx'],['skewb','Skewb'],['mega','Megaminx']],PN={};PZ.forEach(function(p){PN[p[0]]=p[1]});
+var CH=null,PZ=[['333','3x3'],['222','2x2'],['444','4x4'],['555','5x5'],['666','6x6'],['777','7x7'],['pyra','Pyraminx'],['skewb','Skewb'],['mega','Megaminx'],['mirror','Mirror Cube']],PN={};PZ.forEach(function(p){PN[p[0]]=p[1]});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e}
 function xs(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function av(o){var t=o&&(o.thumb||o.logo);return t&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(t)?'<img class="cmAv" src="'+t+'" alt="">':'<span class="cmAv nv">'+xs(((o&&o.username)||'?').charAt(0).toUpperCase())+'</span>'}
@@ -2552,7 +3055,7 @@ function goalN(){return(PROF.goal&&PROF.goal.n)||10}
 function streak(){var m=perDay(),g=goalN(),n=0,d=new Date();if((m[dk(d)]||0)<g)d.setDate(d.getDate()-1);while((m[dk(d)]||0)>=g){n++;d.setDate(d.getDate()-1)}return n}
 /* ---------- SEASONS, WEEKLY BADGES, FRESH AO5 BLOCKS, TIMELINE ---------- */
 var TN=['BRONZE','SILVER','GOLD','PLATINUM','DIAMOND','MASTER','LEGEND'],TC=['#cd7f32','#c0c0c0','#f5c542','#6fe0e0','#4aa3ff','#b46bff','#ff5c7e'];
-var BT={'222':[20,15,10,7,5,4,3],'333':[60,45,30,20,15,12,10],'444':[180,150,120,90,70,55,45],'555':[300,240,180,150,120,100,80],'666':[600,480,360,300,240,200,160],'777':[900,720,600,480,400,330,280],pyra:[30,20,15,10,8,6,5],skewb:[30,20,15,10,8,6,5],mega:[300,240,180,150,120,100,80]};
+var BT={'222':[20,15,10,7,5,4,3],'333':[60,45,30,20,15,12,10],'444':[180,150,120,90,70,55,45],'555':[300,240,180,150,120,100,80],'666':[600,480,360,300,240,200,160],'777':[900,720,600,480,400,330,280],pyra:[30,20,15,10,8,6,5],skewb:[30,20,15,10,8,6,5],mirror:[90,60,40,30,20,15,12],mega:[300,240,180,150,120,100,80]};
 var WK=6048e5,WO=172800000;   /* weeks start on Saturday 00:00 UTC */
 function weekId(t){return Math.floor((t-WO)/WK)}function weekEnd(w){return(w+1)*WK+WO}
 function sStart(k){return Date.UTC(2026,11+5*(k-1),1)}   /* Season 1 = 1 Dec 2026, each season 5 months */
@@ -2862,7 +3365,7 @@ async function chAdmin(F){css2();var S=F.S,o=el('div');o.id='tcaCh';o.style.cssT
     if(!sc.length)for(var i=0;i<n;i++)sc.push(makeScramble(p));sc=sc.slice(0,12);var st=Date.now()+Math.max(0,Number($('caB').value)||0)*36e5,en=st+Math.max(1,Number($('caL').value)||1)*Number($('caU').value);
     try{await S.addDoc(S.collection(F.db,'challenges'),{title:t,desc:$('caD').value.trim(),kind:$('caK').value,puzzle:p,scrs:sc,start:st,end:en,prize:$('caZ').value.trim(),emoji:$('caE').value||'🏆',theme:$('caC').value,createdAt:Date.now()});m.textContent='✅ Published! Everyone can see it now.';$('caT').value='';$('caS').value='';list()}catch(e){m.textContent='Could not publish: '+(e.code||e.message)}};
   list()}
-(function(){css2();TCA.openCom=openCom;TCA.openAdmin=adminGate;TCA.badgeSection=badgeSection;var f=$('navCom');if(f)f.onclick=function(){openCom('home')};fabUp()})();
+(function(){css2();TCA.fb=fb;TCA.openCom=openCom;TCA.openAdmin=adminGate;TCA.badgeSection=badgeSection;var f=$('navCom');if(f)f.onclick=function(){openCom('home')};fabUp()})();
 
 /* start: show login only if never signed in and never chose offline; otherwise keep the account synced in the background */
 /* ====================================================================== FRIENDS (2.7.0): invitations, online status, profile view, messages */
@@ -2981,6 +3484,62 @@ else if(navigator.onLine)fb().then(function(F){F.U.onAuthStateChanged(F.auth,fun
   function ready(){set(85,'LOADING CUBES AND LESSONS…');setTimeout(fin,Math.max(0,900-(Date.now()-t0)))}
   if(document.readyState==='complete')ready();else window.addEventListener('load',ready);
   setTimeout(fin,8000)})();
+/* ====================================================================== v2.15.8 IN-APP UPDATE SCREEN (like Google Play). Android app only: the web version updates itself through sw.js */
+var UPD={info:null,busy:0,auto:0,last:0,scr:null,bar:null,lbl:null,mb:null,prog:null,msg:null,btn:null,later:null,go:0};
+(function(){var st=document.createElement('style');st.textContent='#updScr{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 0%,#14307a 0%,#07123a 45%,#030818 100%);padding:calc(.9rem + env(safe-area-inset-top,0px)) .9rem calc(.9rem + env(safe-area-inset-bottom,0px));color:#eef4ff;font-family:system-ui,Roboto,sans-serif;animation:upIn .28s ease-out}@keyframes upIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes upPulse{0%{box-shadow:0 0 0 0 rgba(245,197,66,.5)}70%{box-shadow:0 0 0 1.1rem rgba(245,197,66,0)}100%{box-shadow:0 0 0 0 rgba(245,197,66,0)}}@keyframes upShine{from{background-position:0 0}to{background-position:2rem 0}}#updScr .upT{text-align:center;padding:.3rem 0 .8rem}#updScr .upIc{width:4rem;height:4rem;margin:0 auto .6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#ffe28a,var(--a,#f5c542));color:#1a1400;font-size:2rem;font-weight:900;animation:upPulse 2s infinite}#updScr .upT b{display:block;font-size:1.3rem;letter-spacing:.14em;color:var(--a,#f5c542)}#updScr .upV{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}#updScr .upV em{font-style:normal;font-size:.8rem;padding:.2rem .65rem;border-radius:1rem;background:rgba(255,255,255,.1);color:#cfe0ff}#updScr .upV em.n{background:var(--a,#f5c542);color:#111;font-weight:900}#updScr .upV i{font-style:normal;color:#8a97c4}#updScr .upT>span{display:block;margin-top:.45rem;font-size:.8rem;color:#9db8ff}#updScr .upL{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:.2rem 0}#updScr .upC{border:1px solid rgba(255,255,255,.12);border-left:3px solid #4d6bd6;border-radius:.4rem .9rem .9rem .4rem;padding:.6rem .75rem;background:rgba(8,18,48,.7)}#updScr .upC.new{border-left-color:var(--a,#f5c542);background:rgba(245,197,66,.1)}#updScr .upH{display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem}#updScr .upH b{font-size:.95rem;letter-spacing:.06em}#updScr .upH span{font-size:.6rem;font-weight:900;letter-spacing:.1em;padding:.12rem .45rem;border-radius:1rem;background:var(--a,#f5c542);color:#111}#updScr .upH small{margin-left:auto;color:#8a97c4;font-size:.68rem}#updScr .upN{font-size:.82rem;line-height:1.4;padding:.12rem 0 .12rem 1rem;text-indent:-.8rem}#updScr .upP{display:none;align-items:center;gap:.9rem;padding:.7rem .8rem;margin:.45rem 0 .2rem;border-radius:1rem;background:rgba(8,18,48,.88);border:1px solid rgba(120,160,255,.28)}#updScr .upRg{position:relative;width:5.2rem;height:5.2rem;flex:none}#updScr .upRg svg{width:100%;height:100%;transform:rotate(-90deg)}#updScr .upRg circle{fill:none;stroke-width:9}#updScr .upRg .bg{stroke:rgba(255,255,255,.12)}#updScr .upRg .fg{stroke:var(--a,#f5c542);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .3s,stroke .3s}#updScr .upRg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900}#updScr .upX{flex:1;min-width:0}#updScr .upX .tt{display:block;font-weight:900;font-size:.92rem;margin-bottom:.4rem}#updScr .upB{height:.55rem;border-radius:1rem;background:rgba(255,255,255,.12);overflow:hidden}#updScr .upB i{display:block;height:100%;width:0;border-radius:1rem;background:repeating-linear-gradient(-45deg,#f5c542 0 .6rem,#ffe28a .6rem 1.2rem);background-size:2rem 100%;animation:upShine .8s linear infinite;transition:width .3s}#updScr .upI{display:flex;justify-content:space-between;gap:.5rem;font-size:.72rem;margin-top:.4rem;color:#cfe0ff}#updScr.rdy .upRg .fg{stroke:#19d3a2}#updScr.rdy .upB i{background:#19d3a2;animation:none}#updScr.rdy .upRg b{color:#19d3a2;font-size:1.7rem}#updScr .upM{min-height:1.1rem;font-size:.78rem;color:#ffd27a;text-align:center;padding:.3rem 0}#updScr.bad .upM{color:#ff8fa5}#updScr .upR{display:flex;gap:.6rem}#updScr .upR button{flex:1;padding:.9rem .5rem;border-radius:.9rem;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#eef4ff;font-weight:900;letter-spacing:.08em;font-size:.85rem}#updScr .upR button.go{background:var(--a,#f5c542);color:#111;border-color:transparent;flex:1.5}#updScr .upR button:disabled{opacity:.5}#updScr .upF{text-align:center;font-size:.66rem;color:#8a97c4;padding-top:.45rem}@media (prefers-reduced-motion:reduce){#updScr,#updScr .upIc,#updScr .upB i{animation:none}}';document.head.appendChild(st)})();
+function updN(){var n=window.CubeNative;return n&&n.updCheck&&n.updStart?n:null}
+function updLS(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null}
+function updMB(b){return b>0?(b/1048576).toFixed(1):'0.0'}
+/* reminders: a new release shows at once; after that at most 5 times a day, at least 30 minutes apart */
+function updMayShow(vc){var s=updLS('tca_upd_rem')||{};if(s.vc!==vc||s.d!==new Date().toDateString())return true;return(s.n||0)<5&&Date.now()-(s.t||0)>=1800000}
+function updMark(vc){var s=updLS('tca_upd_rem')||{},d=new Date().toDateString();if(s.vc!==vc||s.d!==d)s={vc:vc,d:d,n:0,t:0};s.n++;s.t=Date.now();updLS('tca_upd_rem',s)}
+function updCheck(manual){var n=updN();
+  if(!n){if(manual)toast('The Android app checks for updates here. The web version updates itself.');return}
+  if(UPD.busy)return;
+  if(!manual&&(Date.now()-UPD.last<60000||navigator.onLine===false))return;
+  UPD.last=Date.now();UPD.auto=!manual;UPD.busy=1;if(manual)toast('Checking for updates…');
+  setTimeout(function(){UPD.busy=0},20000);try{n.updCheck()}catch(e){UPD.busy=0}}
+function updClose(){if(UPD.scr){UPD.scr.remove();UPD.scr=null}UPD.go=0}
+function updProg(p,got,total,txt){UPD.prog.style.display='flex';if(UPD.scr){UPD.scr.classList.remove('rdy','bad');UPD.scr.classList.add('dl')}p=Math.max(0,Math.min(100,p||0));UPD.bar.style.width=p+'%';UPD.ring.style.strokeDashoffset=String(264-264*p/100);UPD.pct.textContent=Math.round(p)+'%';UPD.lbl.textContent=txt||('Downloading\u2026 '+Math.round(p)+'%');var t=total>0?total:((UPD.info&&UPD.info.size)||0);UPD.mb.textContent=updMB(got)+' / '+(t>0?updMB(t):'?')+' MB';var el=(Date.now()-(UPD.t0||Date.now()))/1000,sp=el>1&&got>0?got/el:0;UPD.sp.textContent=sp>0?(updMB(sp)+' MB/s'+(t>got?'  \u00B7  '+Math.max(1,Math.ceil((t-got)/sp))+' s left':'')):''}
+function updGo(){var n=updN();if(!n||!UPD.btn)return;UPD.go=1;UPD.t0=Date.now();UPD.btn.textContent='DOWNLOADING\u2026';UPD.btn.disabled=true;UPD.later.disabled=true;UPD.msg.textContent='';updProg(0,0,0,'Starting the download…');try{n.updStart()}catch(e){}}
+function updShow(r){
+  updClose();
+  var hist=(r.history||[]).filter(function(x){return x&&x.versionCode>(r.curCode||0)&&x.versionCode<=r.vc}).sort(function(a,b){return b.versionCode-a.versionCode});
+  if(!hist.length)hist=[{versionName:r.vn,notes:r.notes||[]}];
+  var cards=hist.map(function(x,i){
+    var ns=(x.notes&&x.notes.length?x.notes:['Fixes and improvements.']).slice(0,25).map(function(t){return h('div',{cls:'upN',text:'• '+String(t).slice(0,240)})});
+    return h('div',{cls:'upC'+(i===0?' new':'')},[h('div',{cls:'upH'},[h('b',{text:'VERSION '+x.versionName}),i===0?h('span',{text:'NEWEST'}):null,x.date?h('small',{text:String(x.date).slice(0,10)}):null])].concat(ns))});
+  var rg=h('div',{cls:'upRg'});rg.innerHTML='<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg>';UPD.pct=h('b',{text:'0%'});rg.appendChild(UPD.pct);UPD.ring=rg.querySelector('.fg');
+  UPD.bar=h('i');UPD.lbl=h('span',{cls:'tt',text:''});UPD.mb=h('span',{text:''});UPD.sp=h('span',{text:''});
+  UPD.prog=h('div',{cls:'upP'},[rg,h('div',{cls:'upX'},[UPD.lbl,h('div',{cls:'upB'},[UPD.bar]),h('div',{cls:'upI'},[UPD.mb,UPD.sp])])]);
+  UPD.msg=h('div',{cls:'upM',text:''});
+  UPD.later=h('button',{text:'LATER',onclick:updClose});
+  UPD.btn=h('button',{cls:'go',text:'DOWNLOAD NOW',onclick:updGo});
+  UPD.scr=h('div',{id:'updScr'},[
+    h('div',{cls:'upT'},[h('div',{cls:'upIc',text:'\u2191'}),h('b',{text:'UPDATE AVAILABLE'}),h('div',{cls:'upV'},[h('em',{text:'v'+(r.cur||'?')}),h('i',{text:'\u2192'}),h('em',{cls:'n',text:'v'+r.vn}),r.size?h('em',{text:updMB(r.size)+' MB'}):null]),h('span',{text:hist.length>1?'You missed '+hist.length+' versions. One download brings you to the newest.':'What\u2019s new'})]),
+    h('div',{cls:'upL'},cards),UPD.prog,UPD.msg,
+    h('div',{cls:'upR'},[UPD.later,UPD.btn]),
+    h('div',{cls:'upF',text:'Your solves, settings and login stay. LATER reminds you up to 5 times a day.'})]);
+  document.body.appendChild(UPD.scr)}
+window.tcaUpd=function(r){try{r=JSON.parse(r)}catch(e){return}
+  var s=r.st;
+  if(s==='new'||s==='none'||s==='err'||s==='off')UPD.busy=0;
+  if(s==='new'){UPD.info=r;
+    if(!UPD.auto){updShow(r);return}
+    if(UPD.scr||sheetWrap.classList.contains('on')||cur.state!=='idle'||document.documentElement.classList.contains('tmrun'))return;
+    if(!updMayShow(r.vc))return;
+    updMark(r.vc);updShow(r);return}
+  if(s==='none'){if(!UPD.auto)toast('TCA TIMER is up to date ('+(r.cur||'')+')');return}
+  if(s==='off'){if(!UPD.auto)toast('Update address is not set');return}
+  if(s==='err'){if(!UPD.auto)toast('Could not check for updates: '+(r.msg||'no connection'));return}
+  if(!UPD.scr)return;
+  if(s==='prog'){updProg(r.p,r.got||0,r.total||0)}
+  else if(s==='perm'){UPD.go=0;UPD.scr.classList.remove('dl');UPD.btn.textContent='DOWNLOAD NOW';UPD.btn.disabled=false;UPD.later.disabled=false;UPD.prog.style.display='none';UPD.msg.textContent='Android needs your OK once: switch on ALLOW FROM THIS SOURCE for TCA TIMER, come back and tap DOWNLOAD NOW again.'}
+  else if(s==='ready'){updProg(100,(UPD.info&&UPD.info.size)||0,(UPD.info&&UPD.info.size)||0,'Downloaded');UPD.go=0;UPD.scr.classList.remove('dl');UPD.scr.classList.add('rdy');UPD.pct.textContent='\u2713';UPD.lbl.textContent='Ready to install';UPD.sp.textContent='';UPD.later.disabled=false;UPD.btn.disabled=false;UPD.btn.textContent='INSTALL AGAIN';UPD.msg.textContent='Tap INSTALL in the Android window. Your solves and login stay.'}
+  else if(s==='fail'){UPD.go=0;UPD.scr.classList.remove('dl');UPD.scr.classList.add('bad');UPD.prog.style.display='none';UPD.later.disabled=false;UPD.btn.disabled=false;UPD.btn.textContent='TRY AGAIN';UPD.msg.textContent='Update failed: '+(r.msg||'download error')}};
+setTimeout(function(){updCheck(false)},3500);
+window.addEventListener('online',function(){setTimeout(function(){updCheck(false)},1500)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(function(){updCheck(false)},1200)});
 applySettings();camLabels();layout();bgApply();devApply();newScramble(false);idleView();renderAll();setView('timer');checkAch(true);
 })();
 </script>
@@ -2990,6 +3549,8 @@ applySettings();camLabels();layout();bgApply();devApply();newScramble(false);idl
 <script src="algs_roux.js"></script>
 <script src="algs_zb.js"></script>
 <script src="battle.js"></script>
+<script src="solver.js"></script>
+<script src="duel.js"></script>
 <script src="learn.js"></script>
 <script src="shop.js"></script>
 <script src="extras.js"></script>
